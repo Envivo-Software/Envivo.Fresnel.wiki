@@ -2,13 +2,13 @@
 
 Ideally, each Bounded Context (BC) is mapped to a single .NET assembly (i.e. .NET project). For simpler models, you probably only need a single assembly.
 
-**Step 1:** Open your [Model Explorer](create-a-model-explorer-project.md) project
+**Step 1:** Open your [Model Explorer](create-a-model-explorer-project) project
 
 **Step 2:** Add a reference to each of your domain assemblies:
 
 ![](images/image-84.png)
 
-**Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application.md) code using **WithModelAssembly**:
+**Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application) code using **WithModelAssembly**:
 
 ```csharp
 using Envivo.Fresnel.Bootstrap;

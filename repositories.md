@@ -102,7 +102,7 @@ public class ProductRepository : IRepository<Product>
 
 You can inject this repository into any other dependency, and thus guarantee data access via this centralised class.
 
-In the following example, we refactored the **ProductQuerySpecification** (from the [Query Specifications](query-specifications.md) section) to use **ProductRepository**, instead of using an internal list:
+In the following example, we refactored the **ProductQuerySpecification** (from the [Query Specifications](query-specifications) section) to use **ProductRepository**, instead of using an internal list:
 
 ```
 public class ProductQuerySpecification : IQuerySpecification<Product>

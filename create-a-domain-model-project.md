@@ -1,6 +1,6 @@
 # Create a Domain Model project
 
-This project will contain the classes that describe your domain model (see [Building your Model](building-your-model.md) for more details).
+This project will contain the classes that describe your domain model (see [Building your Model](building-your-model) for more details).
 
 1. Create a .NET **Class Library** project (target **.NET 6.0 – Long Term Support**)  
     ![](images/image-12.png)

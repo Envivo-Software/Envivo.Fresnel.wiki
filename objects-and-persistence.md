@@ -1,6 +1,6 @@
 # Objects and Persistence
 
-By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a [data store](using-a-data-store.md), add the **System.ComponentModel.DataAnnotations.KeyAttribute** to the **Id** property.
+By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a [data store](using-a-data-store), add the **System.ComponentModel.DataAnnotations.KeyAttribute** to the **Id** property.
 
 ```
 ...

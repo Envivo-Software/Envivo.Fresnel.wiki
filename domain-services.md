@@ -27,6 +27,6 @@ This service appears in the navigation panel, and the action appears as a sub-op
 
 ![](images/image-88.png)
 
-Methods on Domain Services may also accept parameters and other dependencies. See the [Methods](methods.md) section for more information.
+Methods on Domain Services may also accept parameters and other dependencies. See the [Methods](methods) section for more information.
 
 *Copyright © 2022 Envivo Software*

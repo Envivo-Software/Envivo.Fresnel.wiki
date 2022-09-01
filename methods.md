@@ -26,7 +26,7 @@ After the parameters are provided, the user can click the **Execute** button to 
 
 ## Methods with dependencies
 
-In some cases, a method may require an [external dependency](dependencies-and-services.md) (for example, a complex computation that has various rules). If a method has a parameter of the same type as the dependency, that dependency will be injected in.
+In some cases, a method may require an [external dependency](dependencies-and-services) (for example, a complex computation that has various rules). If a method has a parameter of the same type as the dependency, that dependency will be injected in.
 
 In the following example, our **ShoppingCart** class has a method that accepts an **OrderBuilder** parameter:
 

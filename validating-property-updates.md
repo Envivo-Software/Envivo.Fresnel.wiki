@@ -22,7 +22,7 @@ public string FirstName
 
 ### Using Specifications for rules
 
-To have your model truly reflect the domain, consider extracting the logic into a **Specification** class. See the [Specifications](specifications.md) section for more information.
+To have your model truly reflect the domain, consider extracting the logic into a **Specification** class. See the [Specifications](specifications) section for more information.
 
 The following example shows how an object uses a Specification for validation. The Specification is passed using **property injection** (you can also use **constructor injection** if you wish):
 
