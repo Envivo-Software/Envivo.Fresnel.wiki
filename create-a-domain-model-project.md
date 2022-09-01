@@ -11,4 +11,32 @@ This project will contain the classes that describe your domain model (see [Buil
 3. Right-click this project in your solution explorer, and select **Properties**
 4. Check **Generate a file containing API documentation**:![](images/image-19.png)
 
+5. Create a basic entity within the model:
+
+```
+using Envivo.Fresnel.DomainTypes.Interfaces;
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace MyDomainModel
+{
+    /// <summary>
+    /// A basic object to get started
+    /// </summary>
+    public class MyDomainObject : IEntity
+    {
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        [Key]
+        public Guid Id { get; set; }
+
+        /// <summary>
+        /// A place for entering notes
+        /// </summary>
+        public string Notes { get; set; }
+    }
+}
+```
+
 *Copyright © 2022 Envivo Software*

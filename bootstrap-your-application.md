@@ -17,7 +17,7 @@ ApplicationConfiguration.Initialize();
 var serviceCollection = new ServiceCollection();
 // Register your own dependencies here
 
-Type myDomainClass = typeof([any class from your domain model]);
+Type myDomainClass = typeof(MyDomainModel.MyDomainObject);
 Form mainForm =
 	 new BlazorWinFormBuilder()
 	 .WithServices(serviceCollection)
