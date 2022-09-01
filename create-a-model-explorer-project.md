@@ -5,8 +5,9 @@ This is the main executable that starts the interactive prototype.
 1. Create a new **Windows Forms** project (target **.NET 6.0 – Long Term Support**):  
     ![](images/image-13.png)
 2. Right-click this project in your solution explorer, and select **Set as Startup Project**
-3. Add a reference to **Fresnel.Bootstrap.DLL**
-4. Add a reference to your _**Domain Model**_ project:![](images/image-15.png)
+3. Using the Nuget package manager, install the following packages:
+  - **Envivo.Fresnel.ModelTypes**
+  - **Envivo.Fresnel.ModelAttributes** 
 
 ### Target the correct framework
 
