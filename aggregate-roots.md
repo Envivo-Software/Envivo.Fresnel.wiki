@@ -1,6 +1,6 @@
 # Aggregate Roots
 
-Use an Aggregate Root (AR for short) when all objects within the aggregate must be saved at the same time, and within a single _atomic transaction_. ARs will make most sense when your model can be [persisted to a database or store](./using-a-data-store.md).
+Use an Aggregate Root (AR for short) when all objects within the aggregate must be saved at the same time, and within a single _atomic transaction_. ARs will make most sense when your model can be [persisted to a database or store](using-a-data-store.md).
 
 To declare a class as an AR, implement the **IAggregateRoot** interface:
 

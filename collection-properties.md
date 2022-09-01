@@ -56,7 +56,7 @@ With this relationship, you can only add **_existing_** objects to the collectio
 
 ![](images/image-62-1024x374.png)
 
-As with object properties, the UI only allow selections from an existing set of objects, so you need to declare the query that will provide that set. See [Queries and Filters](./queries-and-filters.md) for more information.
+As with object properties, the UI only allow selections from an existing set of objects, so you need to declare the query that will provide that set. See [Queries and Filters](queries-and-filters.md) for more information.
 
 ### “Owns” relationship
 

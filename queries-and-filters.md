@@ -1,6 +1,6 @@
 # Queries & Filters
 
-Queries/filters are used in a number of places within a domain. To create a one, follow the steps in [Query Specifications](./query-specifications.md) section.
+Queries/filters are used in a number of places within a domain. To create a one, follow the steps in [Query Specifications](query-specifications.md) section.
 
 Here are a few examples of how query filters are used.
 

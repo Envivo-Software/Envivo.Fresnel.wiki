@@ -1,6 +1,6 @@
 # Bootstrap your application
 
-Within your [Model Explorer](./create-a-model-explorer-project.md) project, change **program.cs** to the following:
+Within your [Model Explorer](create-a-model-explorer-project.md) project, change **program.cs** to the following:
 
 ```csharp
 using Envivo.Fresnel.Bootstrap;

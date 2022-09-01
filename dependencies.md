@@ -6,7 +6,7 @@ Dependencies are used to cleanly encapsulate some operation in the domain. They 
 
 If you create dependencies that implement Fresnel's built-in interfaces (i.e. anything that inherits from **IDomainDependency**), those dependencies are registered automatically with the internal DI container.
 
-If you have a dependency that Fresnel doesn't recognise, you will have to register it manually in the [bootstrapper](./bootstrap-your-application.md):
+If you have a dependency that Fresnel doesn't recognise, you will have to register it manually in the [bootstrapper](bootstrap-your-application.md):
 
 ```
 serviceCollection.AddScoped<YourDependencyHere>();

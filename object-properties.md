@@ -2,7 +2,7 @@
 
 These properties contain references to other objects. The UI allows the property to accept another object, but only if the property accepts the object type.
 
-Declaring the type of _relationship_ is important at this stage, as it describes **lifetimes** between objects. This is especially important when designing [Aggregate Roots](./aggregate-roots.md).
+Declaring the type of _relationship_ is important at this stage, as it describes **lifetimes** between objects. This is especially important when designing [Aggregate Roots](aggregate-roots.md).
 
 Consider two objects, A and B. The relationship type may be defined as:
 
@@ -29,7 +29,7 @@ Only **existing** objects can be assigned to the property (as those objects are 
 
 ![](images/image-29-1024x180.png)
 
-The UI only allows a selection from an existing set of objects, so you need to declare the query that will provide that set. See the [Queries and Filters](./queries-and-filters.md) section for more information.
+The UI only allows a selection from an existing set of objects, so you need to declare the query that will provide that set. See the [Queries and Filters](queries-and-filters.md) section for more information.
 
 ### "Owns" relationship
 

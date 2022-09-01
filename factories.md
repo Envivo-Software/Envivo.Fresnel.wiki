@@ -68,6 +68,6 @@ And when the option is clicked, you would be prompted for the values:
 
 ![](images/image-79.png)
 
-If a constructor accepts parameters that are [dependencies](./dependencies.md), those will be injected automatically.
+If a constructor accepts parameters that are [dependencies](dependencies.md), those will be injected automatically.
 
 *Copyright © 2022 Envivo Software*
