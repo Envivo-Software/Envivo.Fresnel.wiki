@@ -1,10 +1,11 @@
 # Getting started
 
-## Pre-requisites
+## Requirements
 
-- Windows development environment
-- Visual Studio 2022, with components for building
-    - ASP.NET + MAUI
-    - Windows Forms applications
+- Windows 10 or above
+- .NET 6
+- Visual Studio 2022, with Workloads:
+  - .NET Desktop Development
+  - .NET Multi-platform App UI Development
 
 *Copyright © 2022 Envivo Software*
