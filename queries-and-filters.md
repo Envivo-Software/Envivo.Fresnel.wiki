@@ -14,7 +14,7 @@ In this example, the **ProductQuerySpecification** filter is used when setting t
 /// </summary>
 public class ShoppingCartItem : IEntity
 {
-    ///... other members here...
+    ... other members here...
 
     /// <summary>
     /// The Product added to the cart
@@ -23,7 +23,7 @@ public class ShoppingCartItem : IEntity
     [FilterQuerySpecification(typeof(ProductQuerySpecification))]
     public Product Product { get; set; }
 
-    ///... other members here...
+    ... other members here...
 }
 ```
 
@@ -47,7 +47,7 @@ The same technique can also be used for method parameters. Apply the ****FilterQ
 /// </summary>
 public class ShoppingCartItem : IEntity
 {
-    /// ... other members here...
+    ... other members here...
 
     /// <summary>
     /// The categories that this product is assigned to

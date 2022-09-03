@@ -4,7 +4,7 @@ There may be occasions when some domain logic needs to exist, but cannot be attr
 
 To create one, implement the **IDomainService** interface like so:
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 
 /// <summary>

@@ -4,7 +4,7 @@ Consistency Checks determine if an Entity (or Aggregate Root) is valid _before_ 
 
 To create one, implement the **IConsistencyCheck<T>** interface:
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 
 /// <summary>

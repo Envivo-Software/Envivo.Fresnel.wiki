@@ -8,7 +8,7 @@ If you create dependencies that implement Fresnel's built-in interfaces (i.e. an
 
 If you have a dependency that Fresnel doesn't recognise, you will have to register it manually in the [bootstrapper](bootstrap-your-application):
 
-```
+```csharp
 serviceCollection.AddScoped<YourDependencyHere>();
 ```
 

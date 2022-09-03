@@ -13,7 +13,7 @@ This project will contain the classes that describe your domain model (see [Buil
 
 5. Create a basic entity within the model:
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 using System;
 using System.ComponentModel.DataAnnotations;
