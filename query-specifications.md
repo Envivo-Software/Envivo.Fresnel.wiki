@@ -1,7 +1,5 @@
 ---
 # Query Specifications"
-date: "2022-06-17"
----
 
 Query Specifications provide a filtered list of objects based – unsurprisingly – on a query, and are used in a number of places within a domain.
 
