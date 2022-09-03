@@ -8,13 +8,13 @@ Here are a few examples of how query filters are used.
 
 In this example, the **ProductQuerySpecification** filter is used when setting the **Product** property. The **FilterQuerySpecification** attribute is used to declare the filter:
 
-```
+```csharp
 /// <summary>
 /// An entry within an Order
 /// </summary>
 public class ShoppingCartItem : IEntity
 {
-    ... other members here...
+    ///... other members here...
 
     /// <summary>
     /// The Product added to the cart
@@ -23,7 +23,7 @@ public class ShoppingCartItem : IEntity
     [FilterQuerySpecification(typeof(ProductQuerySpecification))]
     public Product Product { get; set; }
 
-    ... other members here...
+    ///... other members here...
 }
 ```
 
@@ -41,13 +41,13 @@ Selecting an item then clicking **OK** will update the property:
 
 The same technique can also be used for method parameters. Apply the ****FilterQuerySpecificationAttribute**** to the parameter in question, like so:
 
-```
+```csharp
 /// <summary>
 /// An entry within an Order
 /// </summary>
 public class ShoppingCartItem : IEntity
 {
-    ... other members here...
+    /// ... other members here...
 
     /// <summary>
     /// The categories that this product is assigned to
