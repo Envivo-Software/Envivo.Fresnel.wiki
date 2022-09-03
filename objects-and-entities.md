@@ -7,7 +7,7 @@ Create your classes inside the appropriate Subdomain namespace. For Fresnel to d
 - A public constructor
 - A public GUID property named **Id**
 
-```
+```csharp
 using System;
 
 namespace AcmeLtd.AcmeCustomerAccounts
@@ -42,7 +42,7 @@ namespace AcmeLtd.AcmeCustomerAccounts
 
 Alternatively, you can add the **Fresnel DomainTypes** library, and implement the **IEntity** interface:
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 using System;
 
@@ -90,7 +90,7 @@ A new _explorer panel_ will appear, showing the detail of the entity:
 
 If you need a quick 'summary info' to appear in the explorer's title, overload the **ToString()** method:
 
-```
+```csharp
 public override string ToString()
 {
     return $"{TotalAmount:C}, paid on {PaidAt:dd/MM/yyyy}";

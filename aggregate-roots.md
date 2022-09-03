@@ -4,7 +4,7 @@ Use an Aggregate Root (AR for short) when all objects within the aggregate must 
 
 To declare a class as an AR, implement the **IAggregateRoot** interface:
 
-```
+```csharp
 /// <summary>
 /// A customer
 /// </summary>

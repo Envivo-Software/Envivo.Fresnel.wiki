@@ -4,7 +4,7 @@
 
 Standard Enums only allow one item to be chosen from a set:
 
-```
+```csharp
 /// <summary>
 /// This is a simple list of options.
 /// </summary>
@@ -38,7 +38,7 @@ In the UI, this is rendered as a selection list:
 
 It is also possible to show the enums as a set of radio options, using the **UI attribute** hint:
 
-```
+```csharp
 public class EnumValues
 {
     /// <summary>
@@ -55,7 +55,7 @@ public class EnumValues
 
 Bitwise enums allow a combination of items (note the **Flags** attribute, and the bitwise values):
 
-```
+```csharp
 /// <summary>
 /// This is a simple list of options.
 /// </summary>

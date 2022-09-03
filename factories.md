@@ -3,7 +3,7 @@
 When object construction becomes unwieldy, a dedicated Factory class can help.  
 Implement your factory class by inheriting from **IFactory<T>**:
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 
 public class CustomerFactory : IFactory<Customer>
@@ -43,7 +43,7 @@ Whenever Fresnel needs to create an instance of a class, it will look inside the
 
 Factory methods may also have parameters:
 
-```
+```csharp
 /// <summary>
 /// Creates a Customer with the given name
 /// </summary>

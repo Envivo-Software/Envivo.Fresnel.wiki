@@ -12,7 +12,7 @@ In the above example, we have 3 subdomains: _Acme Contacts_, _Acme Customer Acco
 
 Ensure all namespaces have the same root prefix, otherwise some classes may not appear where expected:
 
-```
+```csharp
 namespace AcmeLtd.AcmeContacts
 namespace AcmeLtd.AcmeCustomerAccounts
 ```

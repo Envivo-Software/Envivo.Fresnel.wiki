@@ -14,7 +14,7 @@ Consider two objects, A and B. The relationship type may be defined as:
 
 In code, these relationships are declared using the **Relationship** attribute, like so:
 
-```
+```csharp
 [Relationship(RelationshipType.Has)]
 public Product Product { get; set; }
 ```

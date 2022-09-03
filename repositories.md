@@ -4,7 +4,7 @@ Repositories provide a convenient facade over your persistent data store. Instea
 
 To create a repository, implement the **IRepository<T>** interface. The following shows a basic example:
 
-```
+```csharp
 public class ProductRepository : IRepository<Product>
 {
     private static readonly List<Product> _Products = BuildProductsForDemo();
@@ -104,7 +104,7 @@ You can inject this repository into any other dependency, and thus guarantee dat
 
 In the following example, we refactored the **ProductQuerySpecification** (from the [Query Specifications](query-specifications) section) to use **ProductRepository**, instead of using an internal list:
 
-```
+```csharp
 public class ProductQuerySpecification : IQuerySpecification<Product>
 {
     private readonly IRepository<Product> _ProductRepo;

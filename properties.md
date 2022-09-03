@@ -2,7 +2,7 @@
 
 Properties are rendered using a widget appropriate to the property's type. So a class like this:
 
-```
+```csharp
     public class PropertyTypes
     {
         public Guid Id { get; set; }
@@ -37,7 +37,7 @@ All properties following standard .NET scoping rules:
 
 For example, these properties:
 
-```
+```csharp
     public string EditableValue { get; set; }
 
     public string ReadOnlyValue { get; internal set; }

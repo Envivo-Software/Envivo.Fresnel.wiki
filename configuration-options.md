@@ -2,7 +2,7 @@
 
 All configurations are applied using **Attributes** on the relevant class or member:
 
-```
+```csharp
 [Relationship(type: RelationshipType.Has)]
 [UI(renderOption: UiRenderOption.InlineSimple)]
 [FilterQuerySpecification(typeof(ProductQuerySpecification))]
@@ -13,7 +13,7 @@ These options are used to configure UI display and behaviour:
 
 ### Envivo.Fresnel.ModelAttributes.AllowedOperationsAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Parameter | AttributeTargets.Method)]
 ```
 
@@ -21,7 +21,7 @@ These options are used to configure UI display and behaviour:
 
 ### Envivo.Fresnel.ModelAttributes.FilterQuerySpecificationAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
 ```
 
@@ -29,7 +29,7 @@ These options are used to configure UI display and behaviour:
 
 ### Envivo.Fresnel.ModelAttributes.HiddenMembersAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Class)]
 ```
 
@@ -37,7 +37,7 @@ These options are used to configure UI display and behaviour:
 
 ### Envivo.Fresnel.ModelAttributes.RelationshipAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
 ```
 
@@ -49,7 +49,7 @@ These options are used to configure UI display and behaviour:
 
 ### Envivo.Fresnel.ModelAttributes.UIAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
 ```
 
@@ -67,7 +67,7 @@ Note: These only work if the applied property or parameter has a suitable type.
 
 ### Envivo.Fresnel.ModelAttributes.VisibilityAttribute
 
-```
+```csharp
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Method | AttributeTargets.Parameter)]
 ```
 

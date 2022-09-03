@@ -2,7 +2,7 @@
 
 The quick option is to add validation code to **property setters**. If the validation fails, the UI will present a message immediately:
 
-```
+```csharp
 public string FirstName
 {
     get => _FirstName;
@@ -26,7 +26,7 @@ To have your model truly reflect the domain, consider extracting the logic into 
 
 The following example shows how an object uses a Specification for validation. The Specification is passed using **property injection** (you can also use **constructor injection** if you wish):
 
-```
+```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 using System;
 

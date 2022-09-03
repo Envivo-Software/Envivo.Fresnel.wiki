@@ -2,7 +2,7 @@
 
 Collection properties are similar to Object properties:
 
-```C#
+```csharp
 public class ShoppingCart : IAggregateRoot
 {
     private ICollection<ShoppingCartItem> _Items = new List<ShoppingCartItem>();
@@ -41,7 +41,7 @@ Like objects, collections of objects may have the following relationship types:
 
 These relationships are declared using the `Relationship` attribute, like so:
 
-```C#
+```csharp
     [Relationship(RelationshipType.Owns)]
     public ICollection<OrderItem> OrderItems
     {
@@ -76,7 +76,7 @@ You can use one of these strategies to achieve this:
 
 Create a custom collection that embeds the domain logic within the appropriate methods:
 
-```C#
+```csharp
 public class ShoppingCartItems: IList<ShoppingCartItem>
 {
     private ICollection<ShoppingCartItem> _Items = new List<ShoppingCartItem>();
@@ -102,7 +102,7 @@ public class ShoppingCartItems: IList<ShoppingCartItem>
 
 And use the custom collection type within your object:
 
-```C#
+```csharp
 public class ShoppingCart: IAggregateRoot
 {
     private ShoppingCartItems _ShoppingCartItems = new ShoppingCartItems();
@@ -120,7 +120,7 @@ public class ShoppingCart: IAggregateRoot
 
 Alongside the collection property, write new **AddTo\[PropertyName\]** and **RemoveFrom \[PropertyName\]** methods that accept the object:
 
-```C#
+```csharp
 public class ShoppingCart : IAggregateRoot
 {
     private ShoppingCartItems _Items = new ShoppingCartItems();

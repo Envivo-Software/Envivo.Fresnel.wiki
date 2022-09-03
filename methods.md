@@ -30,7 +30,7 @@ In some cases, a method may require an [external dependency](dependencies-and-se
 
 In the following example, our **ShoppingCart** class has a method that accepts an **OrderBuilder** parameter:
 
-```
+```csharp
 /// <summary>
 /// Places this order
 /// </summary>
@@ -49,7 +49,7 @@ Clicking the **“Confirm And Place Order”** button would execute this method 
 
 Note that dependencies can be mixed with regular parameters. In the following example, you would be prompted for the **placementDate** value:
 
-```
+```csharp
 /// <summary>
 /// Places this order
 /// </summary>
