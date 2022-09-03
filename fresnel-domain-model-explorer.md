@@ -1,5 +1,5 @@
 # Fresnel Domain Model Explorer
 
-![](images/color_logo_transparent_filled_for_NET_cropped-1024x392.png)
+![](https://www.envivo.co.uk/images/Fresnel_logo_docs_logo.png)
 
 *Copyright © 2022 Envivo Software*
