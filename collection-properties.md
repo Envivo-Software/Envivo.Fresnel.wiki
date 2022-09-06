@@ -118,7 +118,7 @@ public class ShoppingCart: IAggregateRoot
 
 ### 2\. Specially named Add and Remove methods
 
-Alongside the collection property, write new **AddTo\[PropertyName\]** and **RemoveFrom \[PropertyName\]** methods that accept the object:
+Alongside the collection property, write new `AddTo\[PropertyName\]` and `RemoveFrom \[PropertyName\]*` methods that accept the object:
 
 ```csharp
 public class ShoppingCart : IAggregateRoot

@@ -5,7 +5,7 @@ Entities are the basic building block of your model.
 Create your classes inside the appropriate Subdomain namespace. For Fresnel to display the class, it must have the following:
 
 - A public constructor
-- A public GUID property named **Id**
+- A public GUID property named `Id`
 
 ```csharp
 using System;
@@ -40,7 +40,7 @@ namespace AcmeLtd.AcmeCustomerAccounts
 }
 ```
 
-Alternatively, you can add the **Fresnel DomainTypes** library, and implement the **IEntity** interface:
+Alternatively, you can add the **Fresnel DomainTypes** library, and implement the `IEntity` interface:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
@@ -88,7 +88,7 @@ A new _explorer panel_ will appear, showing the detail of the entity:
 
 ![](images/image-53-1024x252.png)
 
-If you need a quick 'summary info' to appear in the explorer's title, overload the **ToString()** method:
+If you need a quick 'summary info' to appear in the explorer's title, overload the `ToString()` method:
 
 ```csharp
 public override string ToString()

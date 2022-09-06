@@ -2,7 +2,7 @@
 
 Repositories provide a convenient facade over your persistent data store. Instead of scattering database specific code throughout your model, use Repositories to encapsulate that logic.
 
-To create a repository, implement the **IRepository<T>** interface. The following shows a basic example:
+To create a repository, implement the `IRepository<T>` interface. The following shows a basic example:
 
 ```csharp
 public class ProductRepository : IRepository<Product>
@@ -102,7 +102,7 @@ public class ProductRepository : IRepository<Product>
 
 You can inject this repository into any other dependency, and thus guarantee data access via this centralised class.
 
-In the following example, we refactored the **ProductQuerySpecification** (from the [Query Specifications](query-specifications) section) to use **ProductRepository**, instead of using an internal list:
+In the following example, we refactored the `ProductQuerySpecification` (from the [Query Specifications](query-specifications) section) to use `ProductRepository`, instead of using an internal list:
 
 ```csharp
 public class ProductQuerySpecification : IQuerySpecification<Product>

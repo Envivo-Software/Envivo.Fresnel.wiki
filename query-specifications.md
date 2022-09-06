@@ -3,7 +3,7 @@
 
 Query Specifications provide a filtered list of objects based – unsurprisingly – on a query, and are used in a number of places within a domain.
 
-To create one, implement the **IQuerySpecification<T>** interface. This example uses an in-memory list, but a [data store](using-a-data-store) could be used instead.
+To create one, implement the `IQuerySpecification<T>` interface. This example uses an in-memory list, but a [data store](using-a-data-store) could be used instead.
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
@@ -57,7 +57,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 
 ### Context dependent Query Filters
 
-In many cases, the results of the query are dependent on the object currently in context. Add an overloaded **GetResults** method with a parameter that matches the object, and you can filter the data dynamically:
+In many cases, the results of the query are dependent on the object currently in context. Add an overloaded `GetResults` method with a parameter that matches the object, and you can filter the data dynamically:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;

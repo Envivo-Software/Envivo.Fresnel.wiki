@@ -1,7 +1,7 @@
 # Factories
 
 When object construction becomes unwieldy, a dedicated Factory class can help.  
-Implement your factory class by inheriting from **IFactory<T>**:
+Implement your factory class by inheriting from `IFactory<T>`:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;

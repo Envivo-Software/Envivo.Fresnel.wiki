@@ -2,7 +2,7 @@
 
 Use Specifications to encapsulate business rules. This technique is slightly involved, but it really improves the clarity of your domain model.
 
-To create a Specification class, implement the **ISpecification<T>** interface. Here is an example for validating names:
+To create a Specification class, implement the `ISpecification<T>` interface. Here is an example for validating names:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;

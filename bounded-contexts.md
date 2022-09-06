@@ -8,7 +8,7 @@ Ideally, each Bounded Context (BC) is mapped to a single .NET assembly (i.e. .NE
 
 ![](images/image-84.png)
 
-**Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application) code using **WithModelAssembly**:
+**Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application) code using `WithModelAssembly`:
 
 ```csharp
 using Envivo.Fresnel.Bootstrap;

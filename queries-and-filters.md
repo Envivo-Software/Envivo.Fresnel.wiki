@@ -1,12 +1,12 @@
 # Queries & Filters
 
-Queries/filters are used in a number of places within a domain. To create a one, follow the steps in [Query Specifications](query-specifications) section.
+Queries/filters are used in a number of places within a domain. To create a one, follow the steps in the [Query Specifications](query-specifications) section.
 
 Here are a few examples of how query filters are used.
 
 ### Setting object and collection Properties
 
-In this example, the **ProductQuerySpecification** filter is used when setting the **Product** property. The **FilterQuerySpecification** attribute is used to declare the filter:
+In this example, the `ProductQuerySpecification` filter is used when setting the `Product` property. The `FilterQuerySpecification` attribute is used to declare the filter:
 
 ```csharp
 /// <summary>
@@ -39,7 +39,7 @@ Selecting an item then clicking **OK** will update the property:
 
 ### Setting Object Parameters for a Method
 
-The same technique can also be used for method parameters. Apply the ****FilterQuerySpecificationAttribute**** to the parameter in question, like so:
+The same technique can also be used for method parameters. Apply the `FilterQuerySpecificationAttribute` to the parameter in question, like so:
 
 ```csharp
 /// <summary>

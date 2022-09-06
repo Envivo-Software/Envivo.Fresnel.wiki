@@ -36,7 +36,7 @@ In the UI, this is rendered as a selection list:
 
 ![](images/image-65-1024x332.png)
 
-It is also possible to show the enums as a set of radio options, using the **UI attribute** hint:
+It is also possible to show the enums as a set of radio options, using the `UI` attribute hint:
 
 ```csharp
 public class EnumValues
@@ -53,7 +53,7 @@ public class EnumValues
 
 ### Bitwise Enums
 
-Bitwise enums allow a combination of items (note the **Flags** attribute, and the bitwise values):
+Bitwise enums allow a combination of items (note the `Flags` attribute, and the bitwise values):
 
 ```csharp
 /// <summary>

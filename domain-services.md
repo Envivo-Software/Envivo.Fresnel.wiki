@@ -2,7 +2,7 @@
 
 There may be occasions when some domain logic needs to exist, but cannot be attributed to any specific domain object. This is where Domain Services come in – they are stateless and operate _on_ domain objects.
 
-To create one, implement the **IDomainService** interface like so:
+To create one, implement the `IDomainService` interface like so:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
