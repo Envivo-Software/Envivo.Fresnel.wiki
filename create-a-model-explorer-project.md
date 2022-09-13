@@ -6,8 +6,7 @@ This is the main executable that starts the interactive prototype.
     ![](images/image-13.png)
 2. Right-click this project in your solution explorer, and select **Set as Startup Project**
 3. Using the Nuget package manager, install the following packages:
-  - **Envivo.Fresnel.ModelTypes**
-  - **Envivo.Fresnel.ModelAttributes** 
+    ![](images/Nuget-packages-for-Explorer-project.png)
 
 ### Target the correct framework
 

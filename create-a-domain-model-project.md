@@ -6,7 +6,7 @@ This project will contain the classes that describe your domain model (see [Buil
     ![](images/image-12.png)
 	
 3. Using the Nuget package manager, install the following packages:
-  - **Envivo.Fresnel**
+    ![](images/Nuget-packages-for-Model-project.png)
 
 3. Right-click this project in your solution explorer, and select **Properties**
 4. Check **Generate a file containing API documentation**:![](images/image-19.png)
