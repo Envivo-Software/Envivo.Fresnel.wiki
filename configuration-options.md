@@ -130,4 +130,91 @@ Note: These only work if the applied property or parameter has a suitable type.
 |----------|-------------|------|---------|
 IsVisible | Determines if the class or member is visible in the UI | bool | true |
 
+## System.ComponentModel Attributes
+
+These attributes are provided by the .NET framework. Please refer to the .NET documentation for more details.
+
+### System.ComponentModel.DataAnnotations.KeyAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+```
+Required on the `Id` property, to uniquely identify an object.
+
+### System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+```
+Required on the `Version` property, to so that the underlying data provider can perform optimistic concurrency checks.
+
+### System.ComponentModel.DataAnnotations.DataTypeAttribute
+
+```csharp
+[AttributeUsage(
+AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Method | AttributeTargets.Parameter,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| DataType | Determines how the property/parameter is rendered in the UI | DataType |  |
+
+### System.ComponentModel.DataAnnotations.DisplayAttribute
+
+```csharp
+[AttributeUsage(
+AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.Method | AttributeTargets.Class,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| AutoGenerateField | Determines if the property/parameter is visible in the UI | bool | false |
+
+### System.ComponentModel.DataAnnotations.DisplayFormatAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| DataFormatString | The format string for rendering the property/parameter value | string |  |
+
+### System.ComponentModel.DataAnnotations.MaxLengthAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| Length | The maximum allowed length of the string property/parameter | int | 0 |
+
+### System.ComponentModel.DataAnnotations.MinLengthAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| Length | The minimum allowed length of the string property/parameter | int | 0 |
+
+### System.ComponentModel.DataAnnotations.RangeAttribute
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| Minimum | The minimum value allowed on the numeric property/parameter | int/double | 0 |
+| Maximum | The maximum value allowed on the numeric property/parameter | int/double | 0 |
+| ErrorMessage | A custom message to show if the validation fails | string |  |
+
 *Copyright © 2022 Envivo Software*
