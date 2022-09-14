@@ -11,7 +11,7 @@ public Product Product { get; set; }
 
 These options are used to configure UI display and behaviour:
 
-### Envivo.Fresnel.ModelAttributes.AllowedOperationsAttribute
+### `Envivo.Fresnel.ModelAttributes.AllowedOperationsAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Parameter | AttributeTargets.Method)]
@@ -27,7 +27,7 @@ These options are used to configure UI display and behaviour:
 | CanClear | Determines if user the can clear the property | bool | true |
 | CanInvoke | Determines if user the can invoke the method | bool | true |
 
-### Envivo.Fresnel.ModelAttributes.FilterQuerySpecificationAttribute
+### `Envivo.Fresnel.ModelAttributes.FilterQuerySpecificationAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
@@ -37,7 +37,7 @@ These options are used to configure UI display and behaviour:
 |----------|-------------|------|---------|
 | SpecificationType | The [QuerySpecification](query-specifications) used to populate a selection list for the user to select from. | Type | |
 
-### Envivo.Fresnel.ModelAttributes.HiddenMembersAttribute
+### `Envivo.Fresnel.ModelAttributes.HiddenMembersAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class)]
@@ -47,7 +47,7 @@ These options are used to configure UI display and behaviour:
 |----------|-------------|------|---------|
 | Names | A list of property names that should be hidden in the UI. Note that this is a global list, and applies to **all** classes/members within your model | string[] |  |
 
-### Envivo.Fresnel.ModelAttributes.RelationshipAttribute
+### `Envivo.Fresnel.ModelAttributes.RelationshipAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
@@ -57,7 +57,7 @@ These options are used to configure UI display and behaviour:
 |----------|-------------|------|---------|
 | Type | Determines whether objects can be created or added to a property (or collection). See [Object Properties](object-properties) and [Collection Properties](collection-properties) for examples. | RelationshipType | Has |
 
-#### _RelationshipType values_
+#### _`RelationshipType` values_
 
 | Value | Description |
 |-------|-------------|
@@ -65,7 +65,7 @@ These options are used to configure UI display and behaviour:
 | Owns | Aka Composition. This object owns the properties content(s) . Deleting this object should delete the contents too. |
 | OwnedBy | This object is owned by the property's content. This is only relevant for objects, not collections. |
 
-### Envivo.Fresnel.ModelAttributes.UIAttribute
+### `Envivo.Fresnel.ModelAttributes.UIAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
@@ -79,7 +79,7 @@ These options are used to configure UI display and behaviour:
 | FalseValue | The text value to use for boolean FALSE | string | "No" |
 | DecimalPlaces | The number of decimal places to show for decimal and float numbers | int | 3 |
 
-#### _UiRenderOption values_
+#### _`UiRenderOption` values_
 
 | Value | Description |
 | ----- | ----------- |
@@ -87,9 +87,11 @@ These options are used to configure UI display and behaviour:
 | InlineExpanded | The object's properties are expanded |
 | SeparateTabExpanded | The object's properties are shown in a separate tab |
 
-#### _UiControlType values_
+#### _`UiControlType` values_
 
-Note: These only work if the applied property or parameter has a suitable type.
+Note: These only work if:
+- the Fresnel UI supports the HTML5 control
+- the applied property or parameter has a suitable type
 
 | Value |
 | ----- |
@@ -120,7 +122,7 @@ Note: These only work if the applied property or parameter has a suitable type.
 | Url |
 | Week |
 
-### Envivo.Fresnel.ModelAttributes.VisibilityAttribute
+### `Envivo.Fresnel.ModelAttributes.VisibilityAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Method | AttributeTargets.Parameter)]
@@ -134,21 +136,21 @@ IsVisible | Determines if the class or member is visible in the UI | bool | true
 
 These attributes are provided by the .NET framework. Please refer to the .NET documentation for more details.
 
-### System.ComponentModel.DataAnnotations.KeyAttribute
+### `System.ComponentModel.DataAnnotations.KeyAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
 ```
 Required on the `Id` property, to uniquely identify an object.
 
-### System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute
+### `System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
 ```
 Required on the `Version` property, to so that the underlying data provider can perform optimistic concurrency checks.
 
-### System.ComponentModel.DataAnnotations.DataTypeAttribute
+### `System.ComponentModel.DataAnnotations.DataTypeAttribute`
 
 ```csharp
 [AttributeUsage(
@@ -160,7 +162,7 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | DataType | Determines how the property/parameter is rendered in the UI | DataType |  |
 
-### System.ComponentModel.DataAnnotations.DisplayAttribute
+### `System.ComponentModel.DataAnnotations.DisplayAttribute`
 
 ```csharp
 [AttributeUsage(
@@ -172,7 +174,7 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | AutoGenerateField | Determines if the property/parameter is visible in the UI | bool | false |
 
-### System.ComponentModel.DataAnnotations.DisplayFormatAttribute
+### `System.ComponentModel.DataAnnotations.DisplayFormatAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
@@ -182,7 +184,7 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | DataFormatString | The format string for rendering the property/parameter value | string |  |
 
-### System.ComponentModel.DataAnnotations.MaxLengthAttribute
+### `System.ComponentModel.DataAnnotations.MaxLengthAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
@@ -193,7 +195,7 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | Length | The maximum allowed length of the string property/parameter | int | 0 |
 
-### System.ComponentModel.DataAnnotations.MinLengthAttribute
+### `System.ComponentModel.DataAnnotations.MinLengthAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
@@ -204,7 +206,7 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | Length | The minimum allowed length of the string property/parameter | int | 0 |
 
-### System.ComponentModel.DataAnnotations.RangeAttribute
+### `System.ComponentModel.DataAnnotations.RangeAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
