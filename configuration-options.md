@@ -23,7 +23,7 @@ These options are used to configure UI display and behaviour:
 | CanRead | Determines if user the can read the property | bool | true |
 | CanModify | Determines if user the can edit the property | bool | true |
 | CanAdd | Determines if user the can add objects to the property | bool | true |
-| CanRemove | Determines if user the can remove objects from the property | true |
+| CanRemove | Determines if user the can remove objects from the property | bool | true |
 | CanClear | Determines if user the can clear the property | bool | true |
 | CanInvoke | Determines if user the can invoke the method | bool | true |
 
