@@ -14,4 +14,4 @@ serviceCollection.AddScoped<YourDependencyHere>();
 
 Fresnel has several types of Dependencies, which are described in the following sections.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

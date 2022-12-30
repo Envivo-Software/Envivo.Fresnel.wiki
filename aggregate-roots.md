@@ -58,4 +58,4 @@ As Fresnel is primarily a prototyping tool, it doesn't follow the strictness of 
 
 Instead, the UI simply saves the top-level AR and any referenced ARs that are downstream. Note that saving a downstream AR will NOT cause the top-level AR to be saved.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

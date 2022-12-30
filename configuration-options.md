@@ -219,4 +219,4 @@ AllowMultiple = false)]
 | Maximum | The maximum value allowed on the numeric property/parameter | int/double | 0 |
 | ErrorMessage | A custom message to show if the validation fails | string |  |
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

@@ -30,3 +30,5 @@
 - [Configuration Options](configuration-options)
 
 - [Using a data store](using-a-data-store)
+
+*Copyright © 2022-2023 Envivo Software*

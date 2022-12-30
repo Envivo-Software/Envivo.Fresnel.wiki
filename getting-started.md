@@ -8,4 +8,4 @@
   - .NET Desktop Development
   - .NET Multi-platform App UI Development
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

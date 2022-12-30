@@ -63,4 +63,4 @@ Nullable properties show an additional button to clear the value:
 
 ![](images/image-28-1024x303.png)
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

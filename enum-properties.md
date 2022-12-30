@@ -83,4 +83,4 @@ This enum appear as a multi-select editor in the UI:
 
 ![](images/image-67-1024x429.png)
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

@@ -34,4 +34,4 @@ There's not much point in saving objects if they can't be retrieved again. All p
 
 This opens a simple search dialog where you can find and explore previously saved objects (coming soon).
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

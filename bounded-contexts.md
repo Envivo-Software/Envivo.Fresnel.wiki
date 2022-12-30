@@ -51,4 +51,4 @@ Refrain from creating dependencies between your BCs/assemblies. If you discover 
 
 Fresnel does not include a messaging mechanism, so try libraries such as [Mediatr](https://github.com/jbogard/MediatR) to simulate the communications.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

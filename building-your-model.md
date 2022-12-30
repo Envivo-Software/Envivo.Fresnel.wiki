@@ -5,4 +5,4 @@ Your conversations with Domain Experts should reveal various _entities_, their _
 
 Using your high-level designs, use the following sections to build your model.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

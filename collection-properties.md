@@ -155,4 +155,4 @@ Both options have their pros and cons, so use the one that best fits your model.
 - Prefer interface types (`ICollection<T>`, `IList<T>`) over concrete types (e.g. `List<T>`)
 - Initialise the collection immediately, to prevent null exceptions
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

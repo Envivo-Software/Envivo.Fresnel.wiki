@@ -71,4 +71,4 @@ public Order ConfirmAndPlaceOrder(OrderBuilder orderBuilder, DateTime? placement
 
 Using clearly defined dependencies improves the overall domain model, which in turn builds a richer ubiquitous language.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

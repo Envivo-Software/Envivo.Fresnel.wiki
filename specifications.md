@@ -45,4 +45,4 @@ namespace AcmeLtd.AcmeContacts
 
 Specifications can be used anywhere in your model, and can be injected using either constructor or property injection.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

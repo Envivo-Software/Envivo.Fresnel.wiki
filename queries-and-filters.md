@@ -80,4 +80,4 @@ Clicking the button in the UI opens a selection dialog, showing the results of t
 
 Because the target property is a collection, the dialog allows multiple items to be selected.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*

@@ -37,4 +37,4 @@ public class ProductConsistencyCheck : IConsistencyCheck<Product>
 
 If Fresnel finds a consistency check that matches the type of object being saved, it will invoke the check immediately - there is no need to call it explicitly.
 
-*Copyright © 2022 Envivo Software*
+*Copyright © 2022-2023 Envivo Software*
