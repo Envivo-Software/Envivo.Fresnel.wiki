@@ -1,5 +1,4 @@
----
-# Query Specifications"
+# Query Specifications
 
 Query Specifications provide a filtered list of objects based – unsurprisingly – on a query, and are used in a number of places within a domain.
 
