@@ -1,9 +1,10 @@
 # Objects and Persistence
 
-By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a [data store](using-a-data-store), add the `System.ComponentModel.DataAnnotations.KeyAttribute` to the `Id` property.
+By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a [data store](using-a-data-store), you'll need the two following items:
+
+1) Add the `System.ComponentModel.DataAnnotations.KeyAttribute` to the `Id` property:
 
 ```csharp
-
 ...
 using System.ComponentModel.DataAnnotations;
 
@@ -24,7 +25,51 @@ namespace AcmeLtd.AcmeCustomerAccounts
 }
 ```
 
-This allows you to save from the UI:
+2) Add a [Repository](repositories) for the entity/aggregate:
+  
+  ```csharp
+  public class ProductRepository : IRepository<Product>
+  {
+      private static readonly InMemoryRepository<Product> _InMemoryRepository = new InMemoryRepository<Product>(BuildProductsForDemo());
+  
+      private static List<Product> BuildProductsForDemo()
+      {
+          ...
+      }
+  
+      public IQueryable<Product> GetAll()
+      {
+          return _InMemoryRepository.GetAll();
+      }
+  
+      public Product? Load(Guid id)
+      {
+          return _InMemoryRepository.Load(id);
+      }
+  
+      public int Save(Product product, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
+      {
+          return _InMemoryRepository.Save(product, newObjects, modifiedObjects, deletedObjects);
+      }
+  
+      public void Delete(Product product)
+      {
+          _InMemoryRepository.Delete(product);
+      }
+  
+      public IAggregateLock? Lock(Product product)
+      {
+          return _InMemoryRepository.Lock(product);
+      }
+  
+      public void Unlock(Product product)
+      {
+          _InMemoryRepository.Unlock(product);
+      }
+  }
+  ```
+
+These steps enable the Save option within the UI:
 
 ![](images/image-55-1024x280.png)
 
