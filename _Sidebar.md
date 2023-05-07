@@ -1,8 +1,6 @@
 - [Getting started](getting-started)
 
-  - [Create a Domain Model project](create-a-domain-model-project)
-  - [Create a Model Explorer project](create-a-model-explorer-project)
-  - [Bootstrap your application](bootstrap-your-application)
+  - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
 
 - [Building your Model](building-your-model)
