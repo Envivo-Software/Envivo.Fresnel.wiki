@@ -19,6 +19,7 @@
   - [Validating property updates](validating-property-updates)
   - [Methods](methods)
   - [Aggregate Roots](aggregate-roots)
+  - [Aggregate References](aggregate-references)
   - [Queries & Filters](queries-and-filters)
 
 - [Dependencies](dependencies)
