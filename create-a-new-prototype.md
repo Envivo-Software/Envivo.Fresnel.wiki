@@ -18,12 +18,12 @@ C:\repos> cd MyFresnelPrototype
 
 3. Install the template from Nuget, then use it to generate a new solution:
 ```
-C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Prototype.Template
+C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Templates
 ```
 
 ```
 The following template packages will be installed:
-   Envivo.Fresnel.Prototype.Template
+   Envivo.Fresnel.Templates
 
 Success: Envivo.Fresnel.Templates::1.0.0 installed the following templates:
 Template Name                   Short Name        Language  Tags
