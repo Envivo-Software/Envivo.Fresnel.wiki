@@ -37,6 +37,6 @@ public void ExecuteAction([Required] DateTime? actionedAt)
 }
 ```
 
-You can find more details in the [Configuration Option](configuration-options) section.
+You can find more details in the [Configuration Options](configuration-options) section.
 
 *Copyright © 2022-2023 Envivo Software*
