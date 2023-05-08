@@ -75,10 +75,10 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
     }
 
     public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount)
-    	{
+    {
         var results =
             _Products
-            .Where(p => !customerAccount.IsClosed)
+            .Where(p => <some predicate using customerAccount>)
             .ToList();
 
         return Task.FromResult(results.AsEnumerable());
