@@ -27,47 +27,45 @@ namespace AcmeLtd.AcmeCustomerAccounts
 
 2) Add a [Repository](repositories) for the entity/aggregate:
   
-  ```csharp
-  public class ProductRepository : IRepository<Product>
-  {
-      private static readonly InMemoryRepository<Product> _InMemoryRepository = new InMemoryRepository<Product>(BuildProductsForDemo());
-  
-      private static List<Product> BuildProductsForDemo()
-      {
-          ...
-      }
-  
-      public IQueryable<Product> GetAll()
-      {
-          return _InMemoryRepository.GetAll();
-      }
-  
-      public Product? Load(Guid id)
-      {
-          return _InMemoryRepository.Load(id);
-      }
-  
-      public int Save(Product product, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
-      {
-          return _InMemoryRepository.Save(product, newObjects, modifiedObjects, deletedObjects);
-      }
-  
-      public void Delete(Product product)
-      {
-          _InMemoryRepository.Delete(product);
-      }
-  
-      public IAggregateLock? Lock(Product product)
-      {
-          return _InMemoryRepository.Lock(product);
-      }
-  
-      public void Unlock(Product product)
-      {
-          _InMemoryRepository.Unlock(product);
-      }
-  }
-  ```
+```csharp
+/// <summary>
+/// Repository for managing Products in a data store
+/// </summary>
+public class ProductRepository : IRepository<Product>
+{
+    private readonly InMemoryRepository<Product> _InMemoryRepository = new();
+
+    public IQueryable<Product> GetQuery()
+    {
+        return _InMemoryRepository.GetQuery();
+    }
+
+    public Task<Product> LoadAsync(Guid id)
+    {
+        return _InMemoryRepository.LoadAsync(id);
+    }
+
+    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.LockAsync(aggregateRoot);
+    }
+
+    public Task<int> SaveAsync(Product aggregateRoot, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
+    {
+        return _InMemoryRepository.SaveAsync(aggregateRoot, newObjects, modifiedObjects, deletedObjects);
+    }
+
+    public Task DeleteAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.DeleteAsync(aggregateRoot);
+    }
+
+    public Task UnlockAsync(Product aggregateRoot)
+    {
+        return Task.CompletedTask;
+    }
+}
+```
 
 These steps enable the Save option within the UI:
 
@@ -77,6 +75,6 @@ There's not much point in saving objects if they can't be retrieved again. All p
 
 ![](images/image-56.png)
 
-This opens a simple search dialog where you can find and explore previously saved objects (coming soon).
+This opens a simple search dialog where you can find and explore previously saved objects.
 
 *Copyright © 2022-2023 Envivo Software*
