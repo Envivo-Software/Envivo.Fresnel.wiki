@@ -20,16 +20,6 @@ public class ProductRepository : IRepository<Product>
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <param name="aggregateRoot"></param>
-    /// <returns></returns>
-    public Task DeleteAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.DeleteAsync(aggregateRoot);
-    }
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
     /// <returns></returns>
     public IQueryable<Product> GetQuery()
     {
@@ -50,16 +40,6 @@ public class ProductRepository : IRepository<Product>
     /// <inheritdoc/>
     /// </summary>
     /// <param name="aggregateRoot"></param>
-    /// <returns></returns>
-    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.LockAsync(aggregateRoot);
-    }
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <param name="aggregateRoot"></param>
     /// <param name="newObjects"></param>
     /// <param name="modifiedObjects"></param>
     /// <param name="deletedObjects"></param>
@@ -74,10 +54,30 @@ public class ProductRepository : IRepository<Product>
     /// </summary>
     /// <param name="aggregateRoot"></param>
     /// <returns></returns>
+    public Task DeleteAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.DeleteAsync(aggregateRoot);
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="aggregateRoot"></param>
+    /// <returns></returns>
+    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.LockAsync(aggregateRoot);
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="aggregateRoot"></param>
+    /// <returns></returns>
     /// <exception cref="NotImplementedException"></exception>
     public Task UnlockAsync(Product aggregateRoot)
     {
-        return Task.CompletedTask;
+        return _InMemoryRepository.UnlockAsync(aggregateRoot);
     }
 }
 ```

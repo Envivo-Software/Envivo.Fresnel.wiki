@@ -45,11 +45,6 @@ public class ProductRepository : IRepository<Product>
         return _InMemoryRepository.LoadAsync(id);
     }
 
-    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.LockAsync(aggregateRoot);
-    }
-
     public Task<int> SaveAsync(Product aggregateRoot, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
     {
         return _InMemoryRepository.SaveAsync(aggregateRoot, newObjects, modifiedObjects, deletedObjects);
@@ -60,9 +55,14 @@ public class ProductRepository : IRepository<Product>
         return _InMemoryRepository.DeleteAsync(aggregateRoot);
     }
 
+    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.LockAsync(aggregateRoot);
+    }
+
     public Task UnlockAsync(Product aggregateRoot)
     {
-        return Task.CompletedTask;
+        return _InMemoryRepository.UnlockAsync(aggregateRoot);
     }
 }
 ```
