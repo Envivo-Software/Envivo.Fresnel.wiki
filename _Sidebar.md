@@ -33,7 +33,7 @@
 
   - [Inline Configuration Attributes](inline-configuration-attributes)
   - [Model Configuration Classes](model-configuration-classes)
-  - [List of Attributes](list-of-attributes)
+  - [Configuration Options](configuration-options)
 
 - [Using a data store](using-a-data-store)
 
