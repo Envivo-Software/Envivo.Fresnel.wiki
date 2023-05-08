@@ -50,11 +50,11 @@ Factory methods may also have parameters:
 /// <param name="customerFirstName"></param>
 /// <param name="customerLastName"></param>
 /// <returns></returns>
-public Customer CreateWithShoppingCart(string customerFirstName, string customerLastName)
+public Customer CreateWithShoppingCart(string firstName, string lastName)
 {
     var customer = this.Create();
-    customer.Name.FirstName = customerFirstName;
-    customer.Name.LastName = customerLastName;
+    customer.Name.FirstName = firstName;
+    customer.Name.LastName = lastName;
     customer.WebUser.ShoppingCart = new ShoppingCart();
     return customer;
 }
