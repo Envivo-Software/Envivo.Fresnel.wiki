@@ -11,7 +11,7 @@ Ideally, each Bounded Context (BC) is mapped to a single .NET assembly (i.e. .NE
 **Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application) code using `WithModelAssembly`:
 
 ```csharp
-using Envivo.Fresnel.Bootstrap;
+using Envivo.Fresnel.Bootstrap.WinForms;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading;
 using System.Windows.Forms;
@@ -31,8 +31,8 @@ var typeFromBoundedContext2 = typeof(SampleModelForDocs.BasicPropertyTypes);
 var mainForm =
 	new BlazorWinFormBuilder()
 	.WithServices(serviceCollection)
-	.WithModelAssembly(typeFromBoundedContext1.Assembly)
-	.WithModelAssembly(typeFromBoundedContext2.Assembly)
+	.WithModelAssembly(typeFromBoundedContext1.Assembly)  // <-- here
+	.WithModelAssembly(typeFromBoundedContext2.Assembly)  // <-- and here
 	.Build();
 	
 Application.Run(mainForm);

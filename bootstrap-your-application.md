@@ -3,7 +3,7 @@
 Within your [Model Explorer](create-a-model-explorer-project) project, change `program.cs` to the following:
 
 ```csharp
-using Envivo.Fresnel.Bootstrap;
+using Envivo.Fresnel.Bootstrap.WinForms;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading;
 using System.Windows.Forms;

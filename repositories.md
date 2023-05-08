@@ -10,108 +10,74 @@ To create a repository, implement the `IRepository<T>` interface. The following 
 /// </summary>
 public class ProductRepository : IRepository<Product>
 {
-    private static readonly InMemoryRepository<Product> _InMemoryRepository = new InMemoryRepository<Product>(BuildProductsForDemo());
+    private readonly InMemoryRepository<Product> _InMemoryRepository;
 
-    private static List<Product> BuildProductsForDemo()
+    public ProductRepository(DemoProductsBuilder demoProductsBuilder)
     {
-        var results = new List<Product> {
-            new Product{
-                Name = "Arturia Microfreak Synthesizer",
-                Description = "Micro wavetable synth",
-                Price= 299
-            },
-            new Product{
-                Name = "Korg Monologue Synthesizer",
-                Description = "Analog mono synth",
-                Price= 149
-                },
-            new Product{
-                Name = "Korg R3 Synthesizer",
-                Description = "Digital virtual analog synth",
-                Price= 249
-                },
-            new Product{
-                Name = "Akai MPK-25 Midi Controller",
-                Description = "25 key controller with CC and NRPN support",
-                Price= 49
-                },
-            new Product{
-                Name = "Alesis Micron Synthesizer",
-                Description = "Digital virtual analog synth",
-                Price= 239
-                },
-            new Product{
-                Name = "Modal SKULPT Synth",
-                Description = "Portable digital analog synth",
-                Price= 99
-                },
-            new Product{
-                Name = "Zoom ARQ 48 Groove Box",
-                Description = "Portable sequencer + synth",
-                Price= 349
-                },
-        };
+        _InMemoryRepository = new InMemoryRepository<Product>(demoProductsBuilder.Build());
+    }
 
-        foreach (var product in results)
-        {
-            product.Id = Guid.NewGuid();
-        }
-
-        return results;
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="aggregateRoot"></param>
+    /// <returns></returns>
+    public Task DeleteAsync(Product aggregateRoot)
+    {
+        return _InMemoryRepository.DeleteAsync(aggregateRoot);
     }
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public IQueryable<Product> GetAll()
+    public IQueryable<Product> GetQuery()
     {
-        return _InMemoryRepository.GetAll();
+        return _InMemoryRepository.GetQuery();
     }
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
+    /// <param name="id"></param>
     /// <returns></returns>
-    public Product? Load(Guid id)
+    public Task<Product> LoadAsync(Guid id)
     {
-        return _InMemoryRepository.Load(id);
+        return _InMemoryRepository.LoadAsync(id);
     }
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
+    /// <param name="aggregateRoot"></param>
     /// <returns></returns>
-    public int Save(Product product, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
+    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
     {
-        return _InMemoryRepository.Save(product, newObjects, modifiedObjects, deletedObjects);
+        return _InMemoryRepository.LockAsync(aggregateRoot);
     }
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
+    /// <param name="aggregateRoot"></param>
+    /// <param name="newObjects"></param>
+    /// <param name="modifiedObjects"></param>
+    /// <param name="deletedObjects"></param>
     /// <returns></returns>
-    public void Delete(Product product)
+    public Task<int> SaveAsync(Product aggregateRoot, IEnumerable<object> newObjects, IEnumerable<object> modifiedObjects, IEnumerable<object> deletedObjects)
     {
-        _InMemoryRepository.Delete(product);
+        return _InMemoryRepository.SaveAsync(aggregateRoot, newObjects, modifiedObjects, deletedObjects);
     }
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
+    /// <param name="aggregateRoot"></param>
     /// <returns></returns>
-    public IAggregateLock? Lock(Product product)
+    /// <exception cref="NotImplementedException"></exception>
+    public Task UnlockAsync(Product aggregateRoot)
     {
-        return _InMemoryRepository.Lock(product);
-    }
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <returns></returns>
-    public void Unlock(Product product)
-    {
-        _InMemoryRepository.Unlock(product);
+        return Task.CompletedTask;
     }
 }
 ```
@@ -121,26 +87,29 @@ You can inject this repository into any other dependency, and thus guarantee dat
 In the following example, we refactored the `ProductQuerySpecification` (from the [Query Specifications](query-specifications) section) to use `ProductRepository`, instead of using an internal list:
 
 ```csharp
+/// <summary>
+/// Used to query for Products
+/// </summary>
 public class ProductQuerySpecification : IQuerySpecification<Product>
 {
     private readonly IRepository<Product> _ProductRepo;
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="productRepo"></param>
     public ProductQuerySpecification(IRepository<Product> productRepo)
     {
         _ProductRepo = productRepo;
     }
 
-    public IEnumerable<Product> GetResults()
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <returns></returns>
+    public Task<IEnumerable<Product>> GetResultsAsync()
     {
-        return _ProductRepo.GetAll();
-    }
-
-    public IEnumerable<Product> GetResults(Account customerAccount)
-    {
-        return 
-            _ProductRepo.GetAll()
-            .Where(p => p.Price > customerAccount.MinimumSpend)
-            .ToList();
+        return Task.FromResult(_ProductRepo.GetQuery().AsEnumerable());
     }
 }
 ```

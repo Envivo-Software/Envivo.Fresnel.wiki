@@ -39,6 +39,6 @@ ConfigureClass<ObjectWithCustomNames>(new DisplayNameAttribute("Custom Names"))
 
 ## A note about Parameter configurations ##
 
-At this time, _parameter names_ must be specified as strings. This may cause issues if you perform a [symbolic rename](https://learn.microsoft.com/en-us/visualstudio/ide/reference/rename?view=vs-2022) within the code, but forget to change your configuration class. In these cases it may be safer to use [Inline Configuration Attributes](inline-configuration-attributes).
+At this time, _parameter names_ must be specified as strings. This may cause issues if you perform a [symbolic rename](https://learn.microsoft.com/en-us/visualstudio/ide/reference/rename?view=vs-2022) within the code, but then forget to change your configuration class. In these cases it may be safer to use [Inline Configuration Attributes](inline-configuration-attributes).
 
 *Copyright © 2022-2023 Envivo Software*

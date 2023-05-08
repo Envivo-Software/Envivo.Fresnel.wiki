@@ -5,12 +5,12 @@
 <!-- Begin _Sidebar.md section (paste it's contents here) -->
 
 - [Getting started](getting-started)
-  - [Create a Domain Model project](create-a-domain-model-project)
-  - [Create a Model Explorer project](create-a-model-explorer-project)
-  - [Bootstrap your application](bootstrap-your-application)
+
+  - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
 
-- [Building your model](building-your-model)
+- [Building your Model](building-your-model)
+
   - [Scoping and Inheritance](scoping-and-inheritance)
   - [Bounded Contexts](bounded-contexts)
   - [Subdomains](subdomains)
@@ -23,9 +23,11 @@
   - [Validating property updates](validating-property-updates)
   - [Methods](methods)
   - [Aggregate Roots](aggregate-roots)
+  - [Aggregate References](aggregate-references)
   - [Queries & Filters](queries-and-filters)
 
 - [Dependencies](dependencies)
+  
   - [Specifications](specifications)
   - [Query Specifications](query-specifications)
   - [Factories](factories)
@@ -33,9 +35,15 @@
   - [Consistency Checks](consistency-checks)
   - [Domain Services](domain-services)
 
-- [Configuration Options](configuration-options)
+- Configuring your Model
+
+  - [Inline Configuration Attributes](inline-configuration-attributes)
+  - [Model Configuration Classes](model-configuration-classes)
+  - [List of Attributes](list-of-attributes)
 
 - [Using a data store](using-a-data-store)
+
+*Copyright © 2022-2023 Envivo Software*
 
 <!-- End _Sidebar.md section -->
 

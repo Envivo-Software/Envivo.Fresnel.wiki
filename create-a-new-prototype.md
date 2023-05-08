@@ -1,6 +1,6 @@
 # Create a new prototype
 
-Open a new **Visual Studio Command Prompt**, and navigate to your source code folder:
+1. Open a new **Visual Studio Command Prompt**, and navigate to your source code folder:
 ```
 **********************************************************************
 ** Visual Studio 2022 Developer Command Prompt v17.6.0-pre.6.0
@@ -10,13 +10,13 @@ Open a new **Visual Studio Command Prompt**, and navigate to your source code fo
 > cd C:\repos
 ```
 
-Now create a folder for the new prototype:
+2. Create a folder for the new prototype:
 ```
 C:\repos> mkdir MyFresnelPrototype
 C:\repos> cd MyFresnelPrototype
 ```
 
-Install the template from Nuget, then use it to generate a new solution:
+3. Install the template from Nuget, then use it to generate a new solution:
 ```
 C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Prototype.Template
 ```
@@ -31,7 +31,7 @@ Template Name                   Short Name        Language  Tags
 Fresnel Domain Model Prototype  fresnelprototype  [C#]      WinForms/Blazor/DDD/Prototype
 ```
 
-And finally create the empty prototype:
+4. Create the empty prototype:
 ```
 c:\repos\MyFresnelPrototype> dotnet new fresnelprototype
 ```
@@ -51,7 +51,7 @@ Directory of c:\repos\MyFresnelPrototype
 07/05/2023  13:44    <DIR>          DomainModel
 07/05/2023  13:44             1,623 Fresnel.Templates.Prototype.sln
 ```
-Open **Fresnel.Templates.Prototype.sln** in Visual Studio, run it, and you will see a basic prototype:
+5. Open **Fresnel.Templates.Prototype.sln** in Visual Studio, run it, and you will see a basic prototype:
 ![](images/default-prototype-workbench.png)
 
 You are now ready to [start building your model!](basic-development-workflow)

@@ -47,7 +47,7 @@ Clicking the **“Confirm And Place Order”** button would execute this method 
 
 ## Methods with dependencies _and_ Parameters
 
-Note that dependencies can be mixed with regular parameters. In the following example, you would be prompted for the **placementDate** value:
+Note that dependencies can be mixed with regular parameters. In the following example, the **orderBuilder** is injected automatically, but you would be prompted for the **placementDate** value:
 
 ```csharp
 /// <summary>

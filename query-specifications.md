@@ -47,16 +47,16 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
         return results;
     }
 
-    public IEnumerable<Product> GetResults()
+    public Task<IEnumerable<Product>> GetResultsAsync()
     {
-        return _Products;
+        return Task.FromResult(_Products.AsEnumerable());
     }
 }
 ```
 
 ### Context dependent Query Filters
 
-In many cases, the results of the query are dependent on the object currently in context. Add an overloaded `GetResults` method with a parameter that matches the object, and you can filter the data dynamically:
+In many cases, the results of the query are dependent on the object currently in context. Add an overloaded `GetResultsAsync` method with a parameter that matches the object, and you can filter the data dynamically:
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
@@ -69,17 +69,19 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 
     ...
 
-    public IEnumerable<Product> GetResults()
+    public Task<IEnumerable<Product>> GetResultsAsync()
     {
-        return _Products;
+        return Task.FromResult(_Products.AsEnumerable());
     }
 
-    public IEnumerable<Product> GetResults(Account customerAccount)
-    {
-        return 
+    public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount)
+    	{
+        var results =
             _Products
-            .Where(p => p.Price > customerAccount.MinimumSpend)
+            .Where(p => !customerAccount.IsClosed)
             .ToList();
+
+        return Task.FromResult(results.AsEnumerable());
     }
 }
 ```
