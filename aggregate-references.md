@@ -3,8 +3,8 @@
 It is good practice to keep [Aggregates](aggregate-roots) apart, but there are often times when an Aggregate is related to another Aggregate.
 
 Some common scenarios where you might need an **Aggregate Reference** (ARef for short):
-- Your Aggregate refers to an Aggregate in another [Bounded Context](bounded-contexts)
-- Your Aggregate is 'owned' by another Aggregate (i.e. it has an `OwnedBy` relationship).
+- Your Aggregate refers to another Aggregate in a different [Bounded Context](bounded-contexts)
+- Your Aggregate is refers to a parent Aggregate (i.e. it has an `OwnedBy` relationship).
 
 In these scenarios, use ARefs to indirectly link them.
 In this diagram, the graph on the left shows Aggregate Roots that are explicitly linked. The graph on the right shows how ARefs break the explicit links:
@@ -23,7 +23,7 @@ public class Order : IAggregateRoot
 	/// <summary>
 	/// <inheritdoc/>
 	/// </summary>
-	public Order(AggregateReference<Account> account)
+	public Order(IAggregateReference<Account> account) //👈
 		: this()
 	{
 		this.Account = account;
@@ -40,7 +40,7 @@ public class Order : IAggregateRoot
 	/// </summary>
 	[Relationship(RelationshipType.OwnedBy)]
 	[UI(renderOption: UiRenderOption.InlineSimple)]
-	public AggregateReference<Account> Account { get; internal set; }
+	public IAggregateReference<Account> Account { get; internal set; } //👈
 	
 	...
 }
@@ -49,7 +49,7 @@ public class Order : IAggregateRoot
 Fresnel takes care of detecting ARefs, and will load the Aggregate from the correct [Repository](repositories) when the user requests it.
 
 ### Aggregate References are immutable records
-When an `AggregateReference<T>` is created, it takes a snapshot of key values from the Aggregate Root. This description provides a friendly value to show which Aggregate is being referenced.
+When an `IAggregateReference<T>` is created, it takes a snapshot of key values from the Aggregate Root. This description provides a friendly value to show which Aggregate is being referenced.
 
 For this reason, ensure the Aggregate Root's `ToString()` remains clear and accurate, regardless of any future changes made to the Aggregate itself.
 

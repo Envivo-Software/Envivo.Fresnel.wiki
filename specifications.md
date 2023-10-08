@@ -10,12 +10,12 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace AcmeLtd.AcmeContacts
+namespace Acme.OnlineShopping.Contacts
 {
     /// <summary>
     /// Checks to perform before setting a Name value
     /// </summary>
-    public class ValidNameSpecification: ISpecification<string>
+    public class ValidNameSpecification: ISpecification<string> //👈
     {
         public Assertion IsSatisfiedBy(string newFirstName)
         {

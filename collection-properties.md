@@ -5,8 +5,6 @@ Collection properties are similar to Object properties:
 ```csharp
 public class ShoppingCart : IAggregateRoot
 {
-    private ICollection<ShoppingCartItem> _Items = new List<ShoppingCartItem>();
-
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -18,17 +16,13 @@ public class ShoppingCart : IAggregateRoot
     /// </summary>
     [Relationship(RelationshipType.Owns)]
     [UI(isShownInline: true)]
-    public ICollection<ShoppingCartItem> Items
-    {
-        get { return _Items; }
-        set { _Items = value; }
-    }
+    public ICollection<ShoppingCartItem> Items { get; set; } = new List<ShoppingCartItem>();  //👈
 
     ...
 }
 ```
 
-![](images/image-59-1024x319.png)
+![](images/collection-property.png)
 
 ## Relationships
 
@@ -42,19 +36,15 @@ Like objects, collections of objects may have the following relationship types:
 These relationships are declared using the `Relationship` attribute, like so:
 
 ```csharp
-    [Relationship(RelationshipType.Owns)]
-    public ICollection<OrderItem> OrderItems
-    {
-        get { return _OrderItems; }
-        set { _OrderItems = value; }
-    }
+    [Relationship(RelationshipType.Owns)] //👈
+    public ICollection<OrderItem> OrderItems { get; set; } = new List<>(OrderItem);
 ```
 
 ### “Has” relationship
 
 With this relationship, you can only add **_existing_** objects to the collection via the **Add existing** option:
 
-![](images/image-62-1024x374.png)
+![](images/collections-relationship-has.png)
 
 As with object properties, the UI only allow selections from an existing set of objects, so you need to declare the query that will provide that set. See [Queries and Filters](queries-and-filters) for more information.
 
@@ -62,7 +52,7 @@ As with object properties, the UI only allow selections from an existing set of 
 
 With this relationship, you can only add **_new_** objects to the collection via the **Add new** option:
 
-![](images/image-63-1024x374.png)
+![](images/collections-relationship-owns.png)
 
 ## Custom association logic
 
@@ -74,26 +64,24 @@ You can use one of these strategies to achieve this:
 
 ### 1\. Custom collections
 
-Create a custom collection that embeds the domain logic within the appropriate methods:
+Create a **custom collectio**n that embeds the domain logic within the appropriate methods:
 
 ```csharp
 public class ShoppingCartItems: IList<ShoppingCartItem>
 {
-    private ICollection<ShoppingCartItem> _Items = new List<ShoppingCartItem>();
-
     [Relationship(RelationshipType.OwnedBy)]
     public ShoppingCart ShoppingCart { get; internal set; }
 
     public void Add(ShoppingCartItem itemToAdd)
     {
-        _OrderItems.Add(itemToAdd);
-        itemToAdd.ShoppingCart = this.ShoppingCart;   // Custom logic to run on Add
+        this.Add(itemToAdd);
+        itemToAdd.ShoppingCart = this.ShoppingCart;   // 👈 Custom logic to run on Add
     }
 
     public void Remove(ShoppingCartItem itemToAdd)
     {
-        _OrderItems.Remove(itemToAdd);
-        itemToAdd.ShoppingCart = null;                // Custom logic to run on Remove
+        this.Remove(itemToAdd);
+        itemToAdd.ShoppingCart = null;                // 👈 Custom logic to run on Remove
     }
 
     // other members here
@@ -105,55 +93,44 @@ And use the custom collection type within your object:
 ```csharp
 public class ShoppingCart: IAggregateRoot
 {
-    private ShoppingCartItems _ShoppingCartItems = new ShoppingCartItems();
-
     [Relationship(RelationshipType.Owns)]
-    public ShoppingCartItems Items 
-    { 
-         get => _ShoppingCartItems; 
-         set => _ShoppingCartItems = value;
-    }
+    public ShoppingCartItems Items { get; set; } = new();
 }
 ```
 
-### 2\. Specially named Add and Remove methods
+### 2\. Custom **Add** and **Remove** methods
 
-Alongside the collection property, write new `AddTo\[PropertyName\]` and `RemoveFrom \[PropertyName\]*` methods that accept the object:
+Alongside the collection property, write new `AddTo[PropertyName]` and `RemoveFrom[PropertyName]` methods that accept the object. Then use the `CollectionAttribute` to bind them to the property:
 
 ```csharp
 public class ShoppingCart : IAggregateRoot
 {
-    private ShoppingCartItems _Items = new ShoppingCartItems();
-
     [Relationship(RelationshipType.Owns)]
-    public ICollection<ShoppingCartItem> Items
-    { 
-         get => _Items; 
-         set => _Items = value;
+    [Collection(addMethodName : nameof(AddToItems), removeMethodName : nameof(RemoveFromItems))] //👈
+    public ICollection<OrderItem> OrderItems { get; set; } = new List<>(OrderItem);
+
+    public void AddToItems(ShoppingCartItem itemToAdd) //👈
+    {
+        OrderItems.Add(itemToAdd);
+        itemToAdd.ShoppingCart = this;    // Custom logic to run on Add
     }
 
-    public void AddToItems(ShoppingCartItem itemToAdd)
+    public void RemoveFromItems(ShoppingCartItem itemToRemove) //👈
     {
-        _Items.Add(itemToAdd);
-        itemToAdd.ShoppingCart = this;            // Custom logic to run on Add
-    }
-
-    public void RemoveFromItems(ShoppingCartItem itemToRemove)
-    {
-        _Items.Remove(itemToRemove);
-        itemToRemove.ShoppingCart = null;         // Custom logic to run on Remove
+        OrderItems.Remove(itemToRemove);
+        itemToRemove.ShoppingCart = null;  // Custom logic to run on Remove
     }
 }
 ```
 
-At run-time, Fresnel will use these specially named methods to add or remove collection elements.
+At run-time, Fresnel will use these custom methods to add or remove collection elements.
 
 Both options have their pros and cons, so use the one that best fits your model.
 
-## Guidelines
+## 💡 Developer Tips
 
 - Prefer interface types (`ICollection<T>`, `IList<T>`) over concrete types (e.g. `List<T>`)
 - Initialise the collection immediately, to prevent null exceptions
-- When adding references to **Aggregate Roots**, you may need intermediary **Aggregate References**.  See the [AggregateReference](aggregate-references) section for more information.
+- When adding references to **Aggregate Roots**, you may need intermediary **Aggregate References**.  See the [Aggregate References](aggregate-references) section for more information.
 
 *Copyright © 2022-2023 Envivo Software*

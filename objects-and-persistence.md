@@ -8,7 +8,7 @@ By default, all objects are _transient_ – they only exist in memory. To allow 
 ...
 using System.ComponentModel.DataAnnotations;
 
-namespace AcmeLtd.AcmeCustomerAccounts
+namespace Acme.OnlineShopping.CustomerAccounts
 {
     /// <summary>
     /// A record of a payment for an Order
@@ -18,7 +18,7 @@ namespace AcmeLtd.AcmeCustomerAccounts
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        [Key]
+        [Key] //👈
         public Guid Id { get; set; }
 
     ...
@@ -31,9 +31,9 @@ namespace AcmeLtd.AcmeCustomerAccounts
 /// <summary>
 /// Repository for managing Products in a data store
 /// </summary>
-public class ProductRepository : IRepository<Product>
+public class ProductRepository : IRepository<Product> //👈
 {
-    private readonly InMemoryRepository<Product> _InMemoryRepository = new();
+    private static readonly InMemoryRepository<Product> _InMemoryRepository = new();
 
     public IQueryable<Product> GetQuery()
     {
@@ -69,12 +69,17 @@ public class ProductRepository : IRepository<Product>
 
 These steps enable the Save option within the UI:
 
-![](images/image-55-1024x280.png)
+![](images/persistence-save-button.png)
 
 There's not much point in saving objects if they can't be retrieved again. All persistable objects therefore have a **Search** option in the main navigation menu.
 
-![](images/image-56.png)
+![](images/persistence-search-option.png)
 
 This opens a simple search dialog where you can find and explore previously saved objects.
+
+## 💡 Developer Tips
+Use the `InMemoryRepository` while your model evolves. That way your model can evolve freely without worrying about schema changes and data migrations.
+
+If you need to persist to the filesystem, consider using a simple document database like [LiteDB](https://www.litedb.org/).
 
 *Copyright © 2022-2023 Envivo Software*

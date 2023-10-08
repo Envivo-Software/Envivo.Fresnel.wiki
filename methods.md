@@ -1,14 +1,14 @@
 # Methods
 
-Class Methods play a pivotal role: provide access to _domain logic_ explicitly tied to an entity. Methods appear as _action buttons_ in the lower part of the explorer:
+Class Methods play a pivotal role: they let you invoke  _domain logic_ explicitly tied to an entity. Methods appear as _action buttons_ in explorer:
 
-![](images/image-68-1024x443.png)
+![](images/method-buttons.png)
 
 Following standard .NET scoping rules, only public methods are visible.
 
 ## Methods without parameters
 
-When the action button is clicked, the method is executed immediately. No results are show in the UI, but a message is added in the Message Panel.
+When the action button is clicked, the method is executed immediately. No results are shown in the UI, but a message notification appears, and a message is added in the Message Panel.
 
 ## Methods that return values
 
@@ -20,7 +20,7 @@ If the method returns an object, the result is shown in a new Explorer panel. Yo
 
 When the button is clicked, a dialog appears with placeholders for the parameters:
 
-![](images/image-38.png)
+![](images/method-value-parameters.png)
 
 After the parameters are provided, the user can click the **Execute** button to run the method.
 
@@ -56,7 +56,9 @@ Note that dependencies can be mixed with regular parameters. In the following ex
 /// <param name="orderBuilder">The domain service that creates an Order</param>
 /// <param name="placementDate">Used to override the date of the order</param>
 /// <returns></returns>
-public Order ConfirmAndPlaceOrder(OrderBuilder orderBuilder, DateTime? placementDate)
+public Order ConfirmAndPlaceOrder(
+    OrderBuilder orderBuilder, // 👈
+    DateTime? placementDate)
 {
     var newOrder = orderBuilder.CreateOrder(this);
     if (placementDate != null)
@@ -67,8 +69,31 @@ public Order ConfirmAndPlaceOrder(OrderBuilder orderBuilder, DateTime? placement
 }
 ```
 
-![](images/image-70.png)
+![](images/method-parameters-dialog.png)
 
 Using clearly defined dependencies improves the overall domain model, which in turn builds a richer ubiquitous language.
+
+## Methods related to specific properties
+Sometimes, a method may be *semantically related* to a specific property. You can reflect this in the UI, like so:
+
+```csharp
+/// <summary>
+/// A read-only string property
+/// </summary>
+public string A_String { get; private set; }
+
+/// <summary>
+/// Used to set the string
+/// </summary>
+/// <param name="newValue"></param>
+[Method(RelatedPropertyName = nameof(A_String))] // 👈 This will render the method button under the A_String property
+public void Set_A_String(string newValue)
+{
+    A_String = newValue;
+}
+
+```
+
+![](images/methods-related-to-property.png)
 
 *Copyright © 2022-2023 Envivo Software*

@@ -6,7 +6,7 @@ Implement your factory class by inheriting from `IFactory<T>`:
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;
 
-public class CustomerFactory : IFactory<Customer>
+public class CustomerFactory : IFactory<Customer> //👈
 {
     /// <summary>
     /// Creates a Customer complete with it's necessary properties
@@ -62,11 +62,11 @@ public Customer CreateWithShoppingCart(string firstName, string lastName)
 
 These methods will appear in the navigation panel:
 
-![](images/image-91.png)
+![](images/factories-method.png)
 
 And when the option is clicked, you would be prompted for the values:
 
-![](images/image-79.png)
+![](images/factories-method-dialog.png)
 
 If a constructor accepts parameters that are [dependencies](dependencies), those will be injected automatically.
 

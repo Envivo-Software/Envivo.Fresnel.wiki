@@ -2,6 +2,7 @@
 
   - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
+  - [Enabling Features](enabling-features)
 
 - [Building your Model](building-your-model)
 
@@ -9,23 +10,25 @@
   - [Bounded Contexts](bounded-contexts)
   - [Subdomains](subdomains)
   - [Objects and Entities](objects-and-entities)
-  - [Objects and Persistence](objects-and-persistence)
   - [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
   - [Enum Properties](enum-properties)
   - [Validating property updates](validating-property-updates)
   - [Methods](methods)
+  - [Command Objects](command-objects)
   - [Aggregate Roots](aggregate-roots)
   - [Aggregate References](aggregate-references)
   - [Queries & Filters](queries-and-filters)
-
+  
 - [Dependencies](dependencies)
   
   - [Specifications](specifications)
   - [Query Specifications](query-specifications)
   - [Factories](factories)
   - [Repositories](repositories)
+    - [Objects and Persistence](objects-and-persistence)
+    - [Paged Filtering](paged-filtering)
   - [Consistency Checks](consistency-checks)
   - [Domain Services](domain-services)
 
@@ -35,6 +38,8 @@
   - [Model Configuration Classes](model-configuration-classes)
   - [Configuration Options](configuration-options)
 
-- [Using a data store](using-a-data-store)
+- Testing your model
+  - Automated tests with LiteBDD
+
 
 *Copyright © 2022-2023 Envivo Software*

@@ -9,7 +9,7 @@ using Envivo.Fresnel.DomainTypes.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
 
-public class ProductQuerySpecification : IQuerySpecification<Product>
+public class ProductQuerySpecification : IQuerySpecification<Product> //👈
 { 
     private static readonly List<Product> _Products = BuildProductsForDemo();
 
@@ -54,7 +54,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 }
 ```
 
-### Context dependent Query Filters
+## Context dependent Query Filters
 
 In many cases, the results of the query are dependent on the object currently in context. Add an overloaded `GetResultsAsync` method with a parameter that matches the object, and you can filter the data dynamically:
 
@@ -74,11 +74,11 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
         return Task.FromResult(_Products.AsEnumerable());
     }
 
-    public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount)
+    public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount) //👈
     {
         var results =
             _Products
-            .Where(p => <some predicate using customerAccount>)
+            .Where(p => <some predicate using customerAccount>) //👈
             .ToList();
 
         return Task.FromResult(results.AsEnumerable());

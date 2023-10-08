@@ -6,36 +6,26 @@ Here are a few examples of how query filters are used.
 
 ### Setting object and collection Properties
 
-In this example, the `ProductQuerySpecification` filter is used when setting the `Product` property. The `FilterQuerySpecification` attribute is used to declare the filter:
+In this example, the `SaveableEntityQuerySpecification` filter is used when setting the `Product` property. The `FilterQuerySpecification` attribute is used to assign the filter to the property:
 
 ```csharp
 /// <summary>
-/// An entry within an Order
+/// This object will open a selection dialog
 /// </summary>
-public class ShoppingCartItem : IEntity
-{
-    ... other members here...
-
-    /// <summary>
-    /// The Product added to the cart
-    /// </summary>
-    [Relationship(type: RelationshipType.Has)]
-    [FilterQuerySpecification(typeof(ProductQuerySpecification))]
-    public Product Product { get; set; }
-
-    ... other members here...
-}
+[Relationship(RelationshipType.Has)]
+[FilterQuerySpecification(typeof(SaveableEntityQuerySpecification))]//👈
+public SaveableEntity SingleEntityUsingDialog { get; set; }
 ```
 
-In the UI, clicking the “**Link to another Product here**” button opens a selection dialog, where the items are the results of the Query Specification:
+In the UI, clicking the “**Link to another Saveable Entity here**” button opens a selection dialog, where the items are the results of the `SaveableEntityQuerySpecification`:
 
-![](images/image-72-1024x295.png)
+![](images/query-property.png)
 
-![](images/image-74.png)
+![](images/query-property-filter-results.png)
 
 Selecting an item then clicking **OK** will update the property:
 
-![](images/image-75-1024x458.png)
+![](images/query-property-selection.png)
 
 ### Setting Object Parameters for a Method
 
@@ -60,7 +50,7 @@ public class ShoppingCartItem : IEntity
     /// </summary>
     /// <param name="categories"></param>
     public void AssignCategories(
-        [FilterQuerySpecification(typeof(CategoryQuerySpecification))]
+        [FilterQuerySpecification(typeof(CategoryQuerySpecification))] //👈
         IEnumerable<Category> categories)
     {
         foreach (var category in categories)
@@ -72,11 +62,11 @@ public class ShoppingCartItem : IEntity
 }
 ```
 
-Clicking the button in the UI opens a selection dialog, showing the results of the query:
+Clicking the Method button opens a selection dialog, showing the results of the query:
 
-![](images/image-80-1024x342.png)
+![](images/queries-method-button.png)
 
-![](images/image-81.png)
+![](images/queries-selection-dialog-mutliple.png)
 
 Because the target property is a collection, the dialog allows multiple items to be selected.
 

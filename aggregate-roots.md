@@ -8,7 +8,7 @@ To declare a class as an AR, implement the `IAggregateRoot` interface:
 /// <summary>
 /// A customer
 /// </summary>
-public class Customer : IAggregateRoot
+public class Customer : IAggregateRoot //👈
 {
     /// <summary>
     /// <inheritdoc/>
@@ -40,19 +40,19 @@ public class Customer : IAggregateRoot
     /// The customer's account, where billing and payment occurs
     /// </summary>
     [Relationship(RelationshipType.Owns)]
-    public Account Account { get; set; }
+    public IAggregateReference<Account> Account { get; set; }
 
     /// <summary>
     /// The user's entry into the online shopping site
     /// </summary>
     [Relationship(RelationshipType.Owns)]
-    public WebUser WebUser { get; set; }
+    public IAggregateReference<WebUser> WebUser { get; set; }
 }
 ```
 
 When the **Customer** object is saved from the UI, Fresnel will save all of it's nested objects too:
 
-![](images/image-71-1024x784.png)
+![](images/aggregate-roots-save-all.png)
 
 As Fresnel is primarily a prototyping tool, it doesn't follow the strictness of persisting ARs (e.g., isolating AR boundaries, transaction management, or concurrency conflicts).
 

@@ -8,7 +8,7 @@ To create a repository, implement the `IRepository<T>` interface. The following 
 /// <summary>
 /// Repository for managing Products in a data store
 /// </summary>
-public class ProductRepository : IRepository<Product>
+public class ProductRepository : IRepository<Product> //👈
 {
     private readonly InMemoryRepository<Product> _InMemoryRepository;
 

@@ -3,13 +3,11 @@
 Properties are rendered using a widget appropriate to the property's type. So a class like this:
 
 ```csharp
-    public class PropertyTypes
+    public class MultiType
     {
         public Guid Id { get; set; }
 
         public bool A_Boolean { get; set; }
-
-        public char A_Char { get; set; }
 
         public string A_String { get; set; }
 
@@ -23,9 +21,9 @@ Properties are rendered using a widget appropriate to the property's type. So a 
     }
 ```
 
-Will appear in the UI like this:
+Will appear like this in the UI:
 
-![](images/image-21-1024x394.png)
+![](images/properties-multi-type.png)
 
 ### Scope
 
@@ -38,22 +36,23 @@ All properties following standard .NET scoping rules:
 For example, these properties:
 
 ```csharp
-    public string EditableValue { get; set; }
+    public string PublicGetterAndPublicSetter { get; set; }
 
-    public string ReadOnlyValue { get; internal set; }
+    public string PublicGetterAndHiddenSetter { get; internal set; }
 
-    internal string HiddenValue { get; set; }
+    internal string InternalGetterAndInternalSetter { get; set; }
+
 ```
 
 Would appear like so:
 
-![](images/image-22-1024x203.png)
+![](images/properties-scopes.png)
 
 ## Code comments = Ubiquitous Language
 
 Code comments play a vital role in your domain model. When you add comments to your properties, the UI will display them:
 
-![](images/image-57-1024x260.png)
+![](images/properties-comments.png)
 
 Code comments should reflect the _ubiquitous language_ ([see definition here](https://martinfowler.com/bliki/UbiquitousLanguage.html)), which in turn improves the dialogue with your domain experts.
 
@@ -61,6 +60,6 @@ Code comments should reflect the _ubiquitous language_ ([see definition here](ht
 
 Nullable properties show an additional button to clear the value:
 
-![](images/image-28-1024x303.png)
+![](images/properties-nullable.png)
 
 *Copyright © 2022-2023 Envivo Software*

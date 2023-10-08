@@ -18,7 +18,7 @@ public string FirstName
 }
 ```
 
-![](images/image-77-1024x291.png)
+![](images/validating-property-updates-using-setter.png)
 
 ### Using Specifications for rules
 
@@ -40,7 +40,7 @@ public class NameInfo
     /// <summary>
     /// Used to check that names are valid
     /// </summary>
-    public ValidNameSpecification ValidNameSpecification { get; set; }
+    public ValidNameSpecification ValidNameSpecification { get; set; } //👈
 
     /// <summary>
     /// The person's first name
@@ -50,7 +50,7 @@ public class NameInfo
         get => _FirstName; 
         set
         {
-            var check = ValidNameSpecification?.IsSatisfiedBy(value);
+            var check = ValidNameSpecification?.IsSatisfiedBy(value //👈
             if (check?.HasFailed == true)
             {
                 throw check.FailureException;
@@ -66,7 +66,7 @@ public class NameInfo
     {
         get => _LastName; set
         {
-            var check = ValidNameSpecification?.IsSatisfiedBy(value);
+            var check = ValidNameSpecification?.IsSatisfiedBy(value); //👈
             if (check?.HasFailed == true)
             {
                 throw check.FailureException;
@@ -81,6 +81,6 @@ public class NameInfo
 
 When you run the prototype again, the domain rule will execute at run-time. In the UI, the errors will appear like so:
 
-![](images/image-76-1024x316.png)
+![](images/validating-property-updates-using-specifications.png)
 
 *Copyright © 2022-2023 Envivo Software*

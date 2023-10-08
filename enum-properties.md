@@ -34,7 +34,7 @@ public enum IndividualOptions
 
 In the UI, this is rendered as a selection list:
 
-![](images/image-65-1024x332.png)
+![](images/enum-properties-select-list.png)
 
 It is also possible to show the enums as a set of radio options, using the `UI` attribute hint:
 
@@ -44,12 +44,12 @@ public class EnumValues
     /// <summary>
     /// This enum should be shown as a set of Radio Options
     /// </summary>
-    [UI(preferredControl: UiControlType.Radio)]
+    [UI(preferredControl: UiControlType.Radio)] //👈
     public IndividualOptions EnumRadioOptions { get; set; }
 }
 ```
 
-![](images/image-66-1024x268.png)
+![](images/enum-properties-radio-options.png)
 
 ### Bitwise Enums
 
@@ -59,7 +59,7 @@ Bitwise enums allow a combination of items (note the `Flags` attribute, and the 
 /// <summary>
 /// This is a simple list of options.
 /// </summary>
-[Flags]
+[Flags] //👈
 public enum CombinationOptions
 {
     /// <summary>
@@ -81,6 +81,6 @@ public enum CombinationOptions
 
 This enum appear as a multi-select editor in the UI:
 
-![](images/image-67-1024x429.png)
+![](images/enum-properties-multi-select.png)
 
 *Copyright © 2022-2023 Envivo Software*

@@ -10,7 +10,7 @@ using Envivo.Fresnel.DomainTypes.Interfaces;
 /// <summary>
 /// Used to send re-supply orders to Suppliers
 /// </summary>
-public class StockReplenishmentService : IDomainService
+public class StockReplenishmentService : IDomainService //👈
 {
     /// <summary>
     /// Identifies all low stock levels, and sends order emails to the relevant suppliers
@@ -25,7 +25,7 @@ public class StockReplenishmentService : IDomainService
 
 This service appears in the navigation panel, and the action appears as a sub-option:
 
-![](images/image-88.png)
+![](images/domain-services-method.png)
 
 Methods on Domain Services may also accept parameters and other dependencies. See the [Methods](methods) section for more information.
 

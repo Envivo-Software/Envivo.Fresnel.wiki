@@ -10,7 +10,7 @@ using Envivo.Fresnel.DomainTypes.Interfaces;
 /// <summary>
 /// Checks that Products are consistent, before being saved
 /// </summary>
-public class ProductConsistencyCheck : IConsistencyCheck<Product>
+public class ProductConsistencyCheck : IConsistencyCheck<Product> //👈
 {
     public Assertion Check(Product product)
     {

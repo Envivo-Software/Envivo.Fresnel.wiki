@@ -12,28 +12,28 @@
 
 2. Create a folder for the new prototype:
 ```
-C:\repos> mkdir MyFresnelPrototype
-C:\repos> cd MyFresnelPrototype
+C:\repos> mkdir MyFresnelPrototype 👈
+C:\repos> cd MyFresnelPrototype    👈
 ```
 
 3. Install the template from Nuget, then use it to generate a new solution:
 ```
-C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Templates
+C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Templates 👈
 ```
 
 ```
 The following template packages will be installed:
    Envivo.Fresnel.Templates
 
-Success: Envivo.Fresnel.Templates::1.0.0 installed the following templates:
+Success: Envivo.Fresnel.Templates::1.2.0 installed the following templates:
 Template Name                   Short Name        Language  Tags
 ------------------------------  ----------------  --------  -----------------------------
 Fresnel Domain Model Prototype  fresnelprototype  [C#]      WinForms/Blazor/DDD/Prototype
 ```
 
-4. Create the empty prototype:
+4. Create an empty prototype project:
 ```
-c:\repos\MyFresnelPrototype> dotnet new fresnelprototype
+c:\repos\MyFresnelPrototype> dotnet new fresnelprototype 👈
 ```
 ```
 The template "Fresnel Domain Model Prototype" was created successfully.
@@ -45,11 +45,13 @@ c:\repos\MyFresnelPrototype> dir
 
 Directory of c:\repos\MyFresnelPrototype
 
-07/05/2023  13:44    <DIR>          .
-07/05/2023  13:44    <DIR>          ..
-07/05/2023  13:44    <DIR>          DesktopApp
-07/05/2023  13:44    <DIR>          DomainModel
-07/05/2023  13:44             1,623 Fresnel.Templates.Prototype.sln
+28/09/2023  19:47    <DIR>          .
+28/09/2023  19:47    <DIR>          ..
+28/09/2023  19:47    <DIR>          .vscode
+28/09/2023  19:47    <DIR>          DesktopApp
+28/09/2023  19:47    <DIR>          DomainModel
+28/09/2023  19:47    <DIR>          DomainModel.Tests
+28/09/2023  19:47             1,623 Fresnel.Templates.Prototype.sln
 ```
 5. Open **Fresnel.Templates.Prototype.sln** in Visual Studio, run it, and you will see a basic prototype:
 ![](images/default-prototype-workbench.png)

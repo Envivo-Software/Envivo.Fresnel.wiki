@@ -30,6 +30,18 @@ These options are used to configure UI display and behaviour:
 |----------|-------------|------|---------|
 | SpecificationType | The [QuerySpecification](query-specifications) used to populate a selection list for the user to select from. | Type | |
 
+### `Envivo.Fresnel.ModelAttributes.MethodAttribute`
+
+```csharp
+[AttributeUsage(AttributeTargets.Class)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| RelatedPropertyName | The name of the Property that the method should be rendered against | string |  |
+| MandatoryPromptText | Displays this text before the method is invoked | string |  |
+| UnsavedChangesPromptText | Displays this text if the parent object has unsaved changes | string |  |
+
 ### `Envivo.Fresnel.ModelAttributes.HiddenMembersAttribute`
 
 ```csharp
@@ -54,8 +66,8 @@ These options are used to configure UI display and behaviour:
 
 | Value | Description |
 |-------|-------------|
-| Has | Aka Aggregation. This object is related to the property's content(s). Deleting this object will not affect these contents. |
-| Owns | Aka Composition. This object owns the properties content(s) . Deleting this object should delete the contents too. |
+| Has | (aka Aggregation) This object is related to the property's content(s). Deleting this object will not affect these contents. |
+| Owns | (aka Composition) This object owns the properties content(s) . Deleting this object should delete the contents too. |
 | OwnedBy | This object is owned by the property's content. This is only relevant for objects, not collections. |
 
 ### `Envivo.Fresnel.ModelAttributes.UIAttribute`
@@ -124,6 +136,20 @@ Note: These only work if:
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
 IsVisible | Determines if the class or member is visible in the UI | bool | true |
+IsVisibleInLibrary | Determines if the class is shown in the Library panel | bool | true |
+
+
+### `Envivo.Fresnel.ModelAttributes.VisualIdentifierAttribute`
+
+```csharp
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Method | AttributeTargets.Parameter)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+IconHtml | The emoji or icon to be shown | string | true |
+HtmlColour | The HTML colour to be used | string | true |
+
 
 ## System.ComponentModel Attributes
 
@@ -261,7 +287,7 @@ These attributes are provided by the .NET framework. Please refer to the .NET do
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
 ```
-Required on the `Id` property, to uniquely identify an object.
+Required on the `Id` property, to allow it to be persisted via it's `IRepository`.
 
 ### `System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute`
 

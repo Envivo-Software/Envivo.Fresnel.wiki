@@ -10,7 +10,7 @@ Create your classes inside the appropriate Subdomain namespace. For Fresnel to d
 ```csharp
 using System;
 
-namespace AcmeLtd.AcmeCustomerAccounts
+namespace Acme.OnlineShopping.CustomerAccounts
 {
     /// <summary>
     /// A record of a payment for an Order
@@ -20,7 +20,7 @@ namespace AcmeLtd.AcmeCustomerAccounts
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } //👈
 
         /// <summary>
         /// The time the payment was made
@@ -46,12 +46,12 @@ Alternatively, you can add the **Fresnel DomainTypes** library, and implement th
 using Envivo.Fresnel.DomainTypes.Interfaces;
 using System;
 
-namespace AcmeLtd.AcmeCustomerAccounts
+namespace Acme.OnlineShopping.CustomerAccounts
 {
     /// <summary>
     /// A record of a payment for an Order
     /// </summary>
-    public class Payment : IEntity
+    public class Payment : IEntity //👈
     {
         /// <summary>
         /// <inheritdoc/>
@@ -78,27 +78,27 @@ namespace AcmeLtd.AcmeCustomerAccounts
 
 Any code comments appear in the UI as tooltips. This is really useful when demonstrating and discussing your model with other people:
 
-![](images/image-48.png)
+![](images/object-comment-tooltip.png)
 
-If your class has a public constructor, you can create instances of it in the UI:
+If a class has a public constructor, you can create instances of it in the UI:
 
-![](images/image-51.png)
+![](images/object-create-tooltip.png)
 
 A new _explorer panel_ will appear, showing the detail of the entity:
 
-![](images/image-53-1024x252.png)
+![](images/object-explorer.png)
 
 If you need a quick 'summary info' to appear in the explorer's title, overload the `ToString()` method:
 
 ```csharp
 public override string ToString()
 {
-    return $"{TotalAmount:C}, paid on {PaidAt:dd/MM/yyyy}";
+    return $"{Title} {FirstName} {LastName}";
 }
 ```
 
 This makes the object easier to identify within the UI:
 
-![](images/image-54-1024x259.png)
+![](images/object-explorer-summary-info.png)
 
 *Copyright © 2022-2023 Envivo Software*
