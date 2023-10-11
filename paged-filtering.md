@@ -5,7 +5,7 @@ Your Repository may connect to a database provider that isn't fully Linq compati
 Fresnel will use the `GetResultsPageAsync` method, where you can apply the appropriate operations based on the `IQueryFilter` argument.
 
 ```csharp
-public class ProductRepository : IRepository<Product>, IPagedFiltering<Product>
+public class ProductRepository : IRepository<Product>, IPagedFiltering<Product> //👈
 {
     ...
 
@@ -13,7 +13,7 @@ public class ProductRepository : IRepository<Product>, IPagedFiltering<Product>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public Task<(IEnumerable<Product>, int)> GetResultsPageAsync(IQueryFilter queryFilter)
+    public Task<(IEnumerable<Product>, int)> GetResultsPageAsync(IQueryFilter queryFilter) //👈
     {
         // Use the provided the queryFilter properties to 
         // fetch the appropriate matches against your database:

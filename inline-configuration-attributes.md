@@ -1,6 +1,6 @@
 # Inline Configuration Attributes
 
-The quickest way to apply configurations is through the use of `Attributes`. Attributes can be applied to classes, properties, methods, and method parameters, depending on their usage. If your model is constantly being updated and refactored, considering using this technique.
+The quickest way to apply configurations is through the use of `Attributes`. Attributes can be applied to classes, interfaces, properties, methods, and method parameters, depending on their usage. If your model is constantly being updated and refactored, considering using this technique.
 
 Here are a few examples of attributes being used:
 

@@ -1,6 +1,6 @@
 # Factories
 
-When object construction becomes unwieldy, a dedicated Factory class can help.  
+When object construction becomes lengthy, a dedicated Factory class can help.  
 Implement your factory class by inheriting from `IFactory<T>`:
 
 ```csharp
@@ -60,11 +60,11 @@ public Customer CreateWithShoppingCart(string firstName, string lastName)
 }
 ```
 
-These methods will appear in the navigation panel:
+These methods will appear in the main navigation panel:
 
 ![](images/factories-method.png)
 
-And when the option is clicked, you would be prompted for the values:
+When the option is clicked, you would be prompted for the values:
 
 ![](images/factories-method-dialog.png)
 

@@ -1,6 +1,6 @@
 # Methods
 
-Class Methods play a pivotal role: they let you invoke  _domain logic_ explicitly tied to an entity. Methods appear as _action buttons_ in explorer:
+Class Methods play a pivotal role: they let you invoke  _domain logic_ explicitly tied to an entity. Methods appear as _action buttons_ in the explorer:
 
 ![](images/method-buttons.png)
 
@@ -8,11 +8,11 @@ Following standard .NET scoping rules, only public methods are visible.
 
 ## Methods without parameters
 
-When the action button is clicked, the method is executed immediately. No results are shown in the UI, but a message notification appears, and a message is added in the Message Panel.
+When the action button is clicked, the method is executed immediately. No results are shown in the UI, but a message notification appears, and a message is added in the *Message Panel*.
 
 ## Methods that return values
 
-If the method returns a primitive value, the result is shown in the Message Panel.
+If the method returns a primitive value, the result is shown in the *Message Panel*.
 
 If the method returns an object, the result is shown in a new Explorer panel. You can explore and navigate that object just like any other.
 

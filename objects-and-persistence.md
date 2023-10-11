@@ -8,12 +8,12 @@ By default, all objects are _transient_ – they only exist in memory. To allow 
 ...
 using System.ComponentModel.DataAnnotations;
 
-namespace Acme.OnlineShopping.CustomerAccounts
+namespace Acme.OnlineShopping.Stock
 {
     /// <summary>
-    /// A record of a payment for an Order
+    /// A Product that is sold on the web site
     /// </summary>
-    public class Payment : IEntity
+    public class Product
     {
         /// <summary>
         /// <inheritdoc/>
@@ -78,7 +78,7 @@ There's not much point in saving objects if they can't be retrieved again. All p
 This opens a simple search dialog where you can find and explore previously saved objects.
 
 ## 💡 Developer Tips
-Use the `InMemoryRepository` while your model evolves. That way your model can evolve freely without worrying about schema changes and data migrations.
+Use the `InMemoryRepository` while your model evolves. That way your model can change freely without worrying about schema changes and data migrations.
 
 If you need to persist to the filesystem, consider using a simple document database like [LiteDB](https://www.litedb.org/).
 

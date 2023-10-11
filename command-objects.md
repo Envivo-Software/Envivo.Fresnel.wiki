@@ -4,7 +4,7 @@ Sometimes, you need **Methods** whose parameter selections are dependant on anot
 
 An example might be 2 object parameters, where the *first* parameter selection affects the available objects in the *second* parameter. 
 
-This is where a **Command Object** would be used.  Instead of using a *Method* that has *Parameters*, we use a *Command Objects* that has *Properties* (where each property represents the original parameter).  Here is an example:
+This is where a **Command Object** would be used.  Instead of using a *Method* that has *Parameters*, we use a *Command Object* that has *Properties* (where each property represents the original parameter).  Here is an example:
 
 ```csharp
 public class CommandSampleWithObjects : ICommandObject  //👈
@@ -38,7 +38,7 @@ public class CommandSampleWithObjects : ICommandObject  //👈
 
     public object Execute()
     {
-        // Do something with the 'parameters'
+        // TODO: Perform some logic using the 'parameters' (i.e. the properties on this object)
         return null;
     }
 }

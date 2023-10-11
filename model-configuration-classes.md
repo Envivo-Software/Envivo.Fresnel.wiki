@@ -37,10 +37,14 @@ ConfigureClass<ObjectWithCustomNames>(new DisplayNameAttribute("Custom Names"))
 	;
 ```
 
-## A note about Parameter configurations ##
+## A note about Parameter configurations
 
 At this time, _parameter names_ must be specified as strings.
 
 This may cause issues if you perform a [symbolic rename](https://learn.microsoft.com/en-us/visualstudio/ide/reference/rename?view=vs-2022) within the code, and then forget to change your configuration class. In these cases it may be safer to use [Inline Configuration Attributes](inline-configuration-attributes).
+
+## ⚠ Warning
+[Model configurations classes](model-configuration-classes) **override** [inline configurations](inline-configuration-attributes). Fresnel does not support mixing of the two configuration techniques.  
+
 
 *Copyright © 2022-2023 Envivo Software*
