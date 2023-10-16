@@ -1,3 +1,5 @@
+<!-- Don't forget to paste changes into home.md -->
+
 - [Getting started](getting-started)
 
   - [Create a new prototype](create-a-new-prototype)

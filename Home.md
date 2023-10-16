@@ -26,17 +26,18 @@
   - [Aggregate Roots](aggregate-roots)
   - [Aggregate References](aggregate-references)
   - [Queries & Filters](queries-and-filters)
+
+- [Objects and Persistence](objects-and-persistence)
+  - [Consistency Checks](consistency-checks)
   
-- [Dependencies](dependencies)
-  
+- [Dependencies](dependencies)  
   - [Specifications](specifications)
   - [Query Specifications](query-specifications)
   - [Factories](factories)
-  - [Repositories](repositories)
-    - [Objects and Persistence](objects-and-persistence)
-    - [Paged Filtering](paged-filtering)
-  - [Consistency Checks](consistency-checks)
   - [Domain Services](domain-services)
+  - [Repositories](repositories)
+    - [Using a data store](using-a-data-store)
+    - [Paged Filtering](paged-filtering)
 
 - Configuring your Model
 
@@ -45,8 +46,7 @@
   - [Configuration Options](configuration-options)
 
 - Testing your model
-  - Automated tests with LiteBDD
-
+  - [Automated testing with LiteBDD](automated-testing-liteBDD)
 
 *Copyright © 2022-2023 Envivo Software*
 
