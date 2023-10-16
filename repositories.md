@@ -1,6 +1,6 @@
 # Repositories
 
-Repositories provide a convenient facade over your persistent data store. Instead of scattering database specific code throughout your model, use Repositories to encapsulate that logic.
+Repositories provide a convenient facade over your persistent data store. Instead of scattering database access code throughout your model, use Repositories to encapsulate that logic.
 
 To create a repository, implement the `IRepository<T>` interface. The following shows a simple example that keeps the objects in memory:
 
@@ -113,5 +113,10 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
     }
 }
 ```
+
+## 💡 Developer Tips
+
+If your domain model requires lots of custom database queries, use separate [Query Specifications](query-specifications) instead of adding methods to your Repositories. 
+
 
 *Copyright © 2022-2023 Envivo Software*

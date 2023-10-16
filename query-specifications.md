@@ -2,7 +2,7 @@
 
 Query Specifications provide a filtered list of objects based – unsurprisingly – on a query, and are used in a number of places within a domain.
 
-To create one, implement the `IQuerySpecification<T>` interface. This example uses an in-memory list, but a [data store](using-a-data-store) could be used instead.
+To create one, implement the `IQuerySpecification<T>` interface. This example uses an in-memory list, but a [repository](repositories) or [data store](using-a-data-store) could be used instead.
 
 ```csharp
 using Envivo.Fresnel.DomainTypes.Interfaces;

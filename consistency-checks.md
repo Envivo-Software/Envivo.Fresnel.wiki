@@ -1,6 +1,6 @@
 # Consistency Checks
 
-Consistency Checks determine if an Entity (or Aggregate Root) is valid _before_ it is persisted. Much like specifications, these let you encapsulate a series of checks into a cohesive domain concept.
+Consistency Checks determine if an Entity (or Aggregate Root) is valid _before_ it is persisted (via a [Repository](repositories)). Much like specifications, these let you encapsulate a series of checks into a cohesive domain concept.
 
 To create one, implement the `IConsistencyCheck<T>` interface:
 
