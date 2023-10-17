@@ -7,10 +7,10 @@
   - [Enabling Features](enabling-features)
 
 - [Building your Model](building-your-model)
-
   - [Scoping and Inheritance](scoping-and-inheritance)
   - [Bounded Contexts](bounded-contexts)
   - [Subdomains](subdomains)
+
 - Objects
   - [Entities](entities)
   - [Aggregate Roots](aggregate-roots)
