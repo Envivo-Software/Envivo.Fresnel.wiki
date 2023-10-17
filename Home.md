@@ -15,17 +15,21 @@
   - [Scoping and Inheritance](scoping-and-inheritance)
   - [Bounded Contexts](bounded-contexts)
   - [Subdomains](subdomains)
-  - [Objects and Entities](objects-and-entities)
-  - [Properties](properties)
+- Objects
+  - [Entities](entities)
+  - [Aggregate Roots](aggregate-roots)
+  - [Aggregate References](aggregate-references)
+
+- [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
   - [Enum Properties](enum-properties)
   - [Validating property updates](validating-property-updates)
-  - [Methods](methods)
-  - [Command Objects](command-objects)
-  - [Aggregate Roots](aggregate-roots)
-  - [Aggregate References](aggregate-references)
   - [Queries & Filters](queries-and-filters)
+
+- [Methods](methods)
+  - [Queries & Filters on Parameters](queries-and-filters-on-parameters)
+  - [Command Objects](command-objects)
 
 - [Objects and Persistence](objects-and-persistence)
   - [Consistency Checks](consistency-checks)
