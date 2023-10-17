@@ -23,6 +23,7 @@
 - [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
+  - [How Relationships affect the UI](relationships-affect-on-ui)
   - [Enum Properties](enum-properties)
   - [Validating property updates](validating-property-updates)
   - [Queries & Filters](queries-and-filters)
@@ -51,6 +52,7 @@
 
 - Testing your model
   - [Automated testing with LiteBDD](automated-testing-liteBDD)
+
 
 *Copyright © 2022-2023 Envivo Software*
 
