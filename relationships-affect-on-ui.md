@@ -8,24 +8,27 @@ The UI changes its behaviour based on the `RelationshipType` and `UiRenderOption
 
 If you have an object (or collection property) that doesn't have a `Relationship` defined, the UI will:
 - Render the property value on a separate tab
-- Prevent certain operations
+- Prevent the Add operation
 
 ```csharp
-public Product Product { get; set; }
+public AssociatedObject NoRelationshipAndInlineSimple { get; set; } = new();
 ```
+![](images/relationships-and-ui-default-rendering.png)
 
-## `RelationshipType.Has` + `UiRenderOption.InlineSimple`
+
+## `RelationshipType.Has` + `UiRenderOption.InlineSimple`:
 
 These properties are rendered as a single line. To see or edit the details, click the *View* button.
 
 ```csharp
 [Relationship(RelationshipType.Has)] //👈
 [UI(UiRenderOption.InlineSimple)] //👈
-public Product Product { get; set; }
+public AssociatedObject AssociatedAndInlineSimple { get; set; } = new();
 ```
+![](images/relationships-and-ui-has-simple.png)
 
 
-## `RelationshipType.Has` + `UiRenderOption.InlineExpanded`
+## `RelationshipType.Has` + `UiRenderOption.InlineExpanded`:
 
 These properties are rendered in-line, but are **not editable**. Parent objects may **not** modify the values if they do not *own* them.
 
@@ -34,38 +37,43 @@ To edit the details, the value must be opened in a separate explorer.
 ```csharp
 [Relationship(RelationshipType.Has)] //👈
 [UI(UiRenderOption.InlineExpanded)] //👈
-public Product Product { get; set; }
+public AssociatedObject AssociatedAndInlineExpanded { get; set; } = new();
 ```
+![](images/relationships-and-ui-has-expanded.png)
 
 
-## `RelationshipType.Owns` + `UiRenderOption.InlineSimple`
+## `RelationshipType.Owns` + `UiRenderOption.InlineSimple`:
 
 These properties are rendered as a single line. To see or edit the details, click the *View* button.
 
 ```csharp
 [Relationship(RelationshipType.Owns)] //👈
 [UI(UiRenderOption.InlineExpanded)] //👈
-public Product Product { get; set; }
+public OwnedObject OwnedAndInlineSimple { get; set; } = new();
 ```
 
+![](images/relationships-and-ui-owns-simple.png)
 
-## `RelationshipType.Owns` + `UiRenderOption.InlineExpanded`
+## `RelationshipType.Owns` + `UiRenderOption.InlineExpanded`:
 
 These properties are rendered in-line, and *are* editable. Because the parent object owns the property value, any modifications are safely within the bounds of the parent object.
 
 ```csharp
 [Relationship(RelationshipType.Owns)] //👈
 [UI(UiRenderOption.InlineExpanded)] //👈
-public Product Product { get; set; }
+public OwnedObject OwnedAndInlineExpanded { get; set; } = new();
 ```
 
+![](images/relationships-and-ui-owns-expanded.png)
+
+
 ## 💡 Developer Tips
-This question may come up often during your collaboration sessions:
 
-*"Can we have in-line editing, to make the UI easier to use?"*.
+### Robust domain models ***always*** take precedence over UI optimisations
 
-At that point: **STOP!!** 
 
-Carefully consider the `RelationshipTypes`, and ensure they reflect the *truth* of the domain. Robust domain models ***always*** take precedence over UI optimisations.
+A question that may come up during your collaboration sessions is *"Can we have in-line editing, to make the UI easier to use?"*.
+
+The answer to this question is often "**No.**" You should carefully review the `RelationshipTypes` with your Domain Experts, to ensure they reflect the *truth* of the domain.  UI and UX concerns should be handled as a separate concern.
 
 *Copyright © 2022-2023 Envivo Software*
