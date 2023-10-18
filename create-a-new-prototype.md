@@ -53,7 +53,11 @@ Directory of c:\repos\MyFresnelPrototype
 28/09/2023  19:47    <DIR>          DomainModel.Tests
 28/09/2023  19:47             1,623 Fresnel.Templates.Prototype.sln
 ```
-5. Open **Fresnel.Templates.Prototype.sln** in Visual Studio, run it, and you will see a basic prototype:
+5. Open the project:
+  - **Visual Studio users:** open the file `Fresnel.Templates.Prototype.sln`
+  - **Visual Studio Code users:** open the folder `MyFresnelPrototype`
+ 
+6. Click *Run* and you will see a basic prototype:
 ![](images/default-prototype-workbench.png)
 
 You are now ready to [start building your model!](basic-development-workflow)
