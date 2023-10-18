@@ -5,6 +5,10 @@ You can turn some features on (or off) in the bootstrap process. Not all feature
 Within the **WinForms** project, open the `Project.cs` file to reveal the bootstrapper code.  Here, you can use the `WithFeature` commands like so: 
 
 ```
+using Envivo.Fresnel.Features; //👈
+
+  ...
+
   var form = 
       new BlazorWinFormBuilder()
       ...
