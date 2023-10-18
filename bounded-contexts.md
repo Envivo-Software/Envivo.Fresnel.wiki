@@ -11,19 +11,7 @@ Ideally, each Bounded Context (BC) is mapped to a single .NET assembly (i.e. .NE
 **Step 3:** Register each domain assembly in your [bootstrapper](bootstrap-your-application) code using `WithModelAssembly`:
 
 ```csharp
-using Envivo.Fresnel.Bootstrap.WinForms;
-using Microsoft.Extensions.DependencyInjection;
-using System.Threading;
-using System.Windows.Forms;
-
-// WinForms needs STA:
-Thread.CurrentThread.SetApartmentState(ApartmentState.Unknown);
-Thread.CurrentThread.SetApartmentState(ApartmentState.STA);
-
-ApplicationConfiguration.Initialize();
-
-var serviceCollection = new ServiceCollection();
-// Register your own dependencies here
+...
 
 var typeFromBoundedContext1 = typeof(Acme.OnlineShopping.CustomerAccounts.Customer);
 var typeFromBoundedContext2 = typeof(SampleModelForDocs.BasicPropertyTypes);
@@ -34,16 +22,13 @@ var mainForm =
 	.WithModelAssembly(typeFromBoundedContext1.Assembly) //👈
 	.WithModelAssembly(typeFromBoundedContext2.Assembly) //👈
 	.Build();
-	
-Application.Run(mainForm);
-	
 ```
 
 ## 💡 Developer Tips
 
 ### Try to keep things simple
 
-When starting out, consider using just a single assembly to keep things simple and fast. Refactor into multiple assemblies when the domain model gets larger and more complicated.
+When starting out, consider using just a single assembly to keep things simple and fast. Use separate namespaces for each BC. Refactor into multiple assemblies when the domain model gets larger and more complicated.
 
 ### Watch out for dependencies between Bounded Contexts
 
