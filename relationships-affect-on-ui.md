@@ -9,6 +9,7 @@ The UI changes its behaviour based on the `RelationshipType` and `UiRenderOption
 If you have an object (or collection property) that doesn't have a `Relationship` defined, the UI will:
 - Render the property value on a separate tab
 - Prevent the Add operation
+- Prevent inline editing
 
 ```csharp
 public AssociatedObject NoRelationshipAndInlineSimple { get; set; } = new();
@@ -48,7 +49,7 @@ These properties are rendered as a single line. To see or edit the details, clic
 
 ```csharp
 [Relationship(RelationshipType.Owns)] //👈
-[UI(UiRenderOption.InlineExpanded)] //👈
+[UI(UiRenderOption.InlineSimple)] //👈
 public OwnedObject OwnedAndInlineSimple { get; set; } = new();
 ```
 
@@ -71,9 +72,10 @@ public OwnedObject OwnedAndInlineExpanded { get; set; } = new();
 
 ### Robust domain models ***always*** take precedence over UI optimisations
 
-
 A question that may come up during your collaboration sessions is *"Can we have in-line editing, to make the UI easier to use?"*.
 
-The answer to this question is often "**No.**" You should carefully review the `RelationshipTypes` with your Domain Experts, to ensure they reflect the *truth* of the domain.  UI and UX concerns should be handled as a separate concern.
+The answer to this question is often "**No.**" You should carefully review the `RelationshipTypes` with your Domain Experts, to ensure they reflect the *truth* of the domain.
+
+UI and UX concerns should be handled as a separate activity, outside of your model design sessions.
 
 *Copyright © 2022-2023 Envivo Software*
