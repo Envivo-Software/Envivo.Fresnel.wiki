@@ -1,6 +1,10 @@
 # Fresnel Domain Model Explorer
 
-![Fresnel for .NET](https://www.envivo.co.uk/images/white_fg_transparent_bg_for_docs.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://www.envivo.co.uk/images/white_fg_transparent_bg_for_docs.png">
+  
+  <img alt="Fresnel for .NET" src="https://www.envivo.co.uk/images/color_fg_transparent_bg_for_docs.png">
+</picture>
 
 <!-- Begin _Sidebar.md section (paste it's contents here) -->
 
