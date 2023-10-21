@@ -1,6 +1,6 @@
 # Fresnel Domain Model Explorer
 
-![Fresnel for .NET](https://www.envivo.co.uk/images/Fresnel_logo_docs_logo.png)
+![Fresnel for .NET](https://www.envivo.co.uk/images/white_fg_transparent_bg_for_docs.png)
 
 <!-- Begin _Sidebar.md section (paste it's contents here) -->
 
