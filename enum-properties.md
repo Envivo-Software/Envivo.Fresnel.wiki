@@ -82,5 +82,3 @@ public enum CombinationOptions
 This enum appear as a multi-select editor in the UI:
 
 ![](images/enum-properties-multi-select.png)
-
-*Copyright © 2022-2023 Envivo Software*

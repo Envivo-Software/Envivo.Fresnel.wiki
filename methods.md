@@ -95,5 +95,3 @@ public void Set_A_String(string newValue)
 ```
 
 ![](images/methods-related-to-property.png)
-
-*Copyright © 2022-2023 Envivo Software*

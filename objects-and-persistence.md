@@ -81,5 +81,3 @@ This opens a simple search dialog where you can find and explore previously save
 Use the `InMemoryRepository` while your model evolves. That way your model can change freely without worrying about schema changes and data migrations.
 
 If you need to persist to the filesystem, consider using a simple document database like [LiteDB](https://www.litedb.org/).
-
-*Copyright © 2022-2023 Envivo Software*

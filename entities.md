@@ -100,5 +100,3 @@ public override string ToString()
 This makes the object easier to identify within the UI:
 
 ![](images/object-explorer-summary-info.png)
-
-*Copyright © 2022-2023 Envivo Software*

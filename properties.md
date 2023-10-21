@@ -61,5 +61,3 @@ Code comments should reflect the _ubiquitous language_ ([see definition here](ht
 Nullable properties show an additional button to clear the value:
 
 ![](images/properties-nullable.png)
-
-*Copyright © 2022-2023 Envivo Software*

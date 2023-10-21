@@ -16,5 +16,3 @@ Ensure all namespaces have the same root prefix, otherwise some classes may not 
 namespace Acme.Contacts
 namespace Acme.CustomerAccounts
 ```
-
-*Copyright © 2022-2023 Envivo Software*

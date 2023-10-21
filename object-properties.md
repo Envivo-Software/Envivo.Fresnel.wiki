@@ -47,5 +47,3 @@ This property cannot be set by the UI. Typically this property is set within cod
 ## 💡 Developer Tips
 
 - When adding a reference to an **Aggregate Root**, you may need an intermediary **Aggregate Reference**.  See the [Aggregate References](aggregate-references) section for more information.
-
-*Copyright © 2022-2023 Envivo Software*

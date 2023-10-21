@@ -24,5 +24,3 @@ Selecting an item then clicking **OK** will update the property:
 ![](images/query-property-selection.png)
 
 You can also use [query filters on method parameters](queries-and-filters-on-parameters.md) using the same technique.
-
-*Copyright © 2022-2023 Envivo Software*

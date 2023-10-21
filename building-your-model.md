@@ -9,5 +9,3 @@ Using your high-level designs, use the following pages to help build your model.
 All of the features described in these docs can be found on [GitHub](https://github.com/Envivo-Software/Fresnel.Sample.Features). If you get stuck on anything, you will most likely find the answer in that project.
 
 <insert image here>
-
-*Copyright © 2022-2023 Envivo Software*

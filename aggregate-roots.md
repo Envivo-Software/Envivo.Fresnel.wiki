@@ -57,5 +57,3 @@ When the **Customer** object is saved from the UI, Fresnel will save all of it's
 As Fresnel is primarily a prototyping tool, it doesn't follow the strictness of persisting ARs (e.g., isolating AR boundaries, transaction management, or concurrency conflicts).
 
 Instead, the UI simply saves the top-level AR and any referenced ARs that are downstream. Note that saving a downstream AR in isolation will NOT cause the top-level AR to be saved.
-
-*Copyright © 2022-2023 Envivo Software*

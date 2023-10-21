@@ -54,6 +54,4 @@
   - [Automated testing with LiteBDD](automated-testing-liteBDD)
 
 
-*Copyright © 2022-2023 Envivo Software*
-
 <!-- End _Sidebar.md section -->

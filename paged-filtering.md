@@ -24,5 +24,3 @@ public class ProductRepository : IRepository<Product>, IPagedFiltering<Product> 
     ...
 }
 ```
-
-*Copyright © 2022-2023 Envivo Software*

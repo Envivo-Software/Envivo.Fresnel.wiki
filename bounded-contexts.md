@@ -35,5 +35,3 @@ When starting out, consider using just a single assembly to keep things simple a
 Refrain from creating dependencies between your BCs/assemblies. If you discover dependencies between them, you may need a _messaging system_ to handle the communications (possibly using _messages buses_ and/or _microservices_)
 
 Fresnel does not include a messaging mechanism, so try libraries such as [MediatR](https://github.com/jbogard/MediatR) to simulate the communications.
-
-*Copyright © 2022-2023 Envivo Software*

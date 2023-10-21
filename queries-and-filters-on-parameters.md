@@ -40,5 +40,3 @@ Clicking the Method button opens a selection dialog, showing the results of the 
 ![](images/queries-selection-dialog-mutliple.png)
 
 In the example above, the target property is a collection, so the dialog allows multiple items to be selected.
-
-*Copyright © 2022-2023 Envivo Software*

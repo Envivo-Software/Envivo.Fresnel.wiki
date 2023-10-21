@@ -53,5 +53,3 @@ Fresnel takes care of detecting ARefs, and will load the Aggregate from the corr
 When an `IAggregateReference<T>` is created, it takes a snapshot of key values from the Aggregate Root. This description provides a friendly value to show which Aggregate is being referenced.
 
 For this reason, ensure the Aggregate Root's `ToString()` remains clear and accurate, regardless of any future changes made to the Aggregate itself.
-
-*Copyright © 2022-2023 Envivo Software*

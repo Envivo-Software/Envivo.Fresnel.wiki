@@ -69,5 +69,3 @@ When the option is clicked, you would be prompted for the values:
 ![](images/factories-method-dialog.png)
 
 If a constructor accepts parameters that are [dependencies](dependencies), those will be injected automatically.
-
-*Copyright © 2022-2023 Envivo Software*

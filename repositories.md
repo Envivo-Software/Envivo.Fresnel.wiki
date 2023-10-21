@@ -117,6 +117,3 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 ## 💡 Developer Tips
 
 If your domain model requires lots of custom database queries, use separate [Query Specifications](query-specifications) instead of adding methods to your Repositories. 
-
-
-*Copyright © 2022-2023 Envivo Software*

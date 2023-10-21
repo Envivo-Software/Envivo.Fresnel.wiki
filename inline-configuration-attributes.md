@@ -40,5 +40,3 @@ public void ExecuteAction(
 ```
 
 You can find more details in the [Configuration Options](configuration-options) section.
-
-*Copyright © 2022-2023 Envivo Software*

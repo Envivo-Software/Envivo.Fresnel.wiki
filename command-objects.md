@@ -47,5 +47,3 @@ public class CommandSampleWithObjects : ICommandObject  //👈
 Whenever this object is created in the mode, it is rendered as an interactive dialog:
 
 ![](images/command-objects.png)
-
-*Copyright © 2022-2023 Envivo Software*

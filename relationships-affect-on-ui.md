@@ -77,5 +77,3 @@ A question that may come up during your collaboration sessions is *"Can we have 
 The answer to this question is often "**No.**" You should carefully review the `RelationshipTypes` with your Domain Experts, to ensure they reflect the *truth* of the domain.
 
 UI and UX concerns should be handled as a separate activity, outside of your model design sessions.
-
-*Copyright © 2022-2023 Envivo Software*

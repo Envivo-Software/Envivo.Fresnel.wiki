@@ -61,5 +61,3 @@ Directory of c:\repos\MyFresnelPrototype
 ![](images/default-prototype-workbench.png)
 
 You are now ready to [start building your model!](basic-development-workflow)
-
-*Copyright © 2022-2023 Envivo Software*

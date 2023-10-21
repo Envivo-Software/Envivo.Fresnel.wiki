@@ -18,6 +18,3 @@ using Envivo.Fresnel.Features; //👈
       .Build()
       
 ```
-
-
-*Copyright © 2022-2023 Envivo Software*

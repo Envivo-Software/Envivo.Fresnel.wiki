@@ -15,5 +15,3 @@ Now that you have an empty framework in place, you can start building out your m
 4. Discover gaps in the Domain model, have conversations to find answers
 5. Stop the application
 6. Return to step 1
-
-*Copyright © 2022-2023 Envivo Software*

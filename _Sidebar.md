@@ -48,6 +48,3 @@
 
 - Testing your model
   - [Automated testing with LiteBDD](automated-testing-liteBDD)
-
-
-*Copyright © 2022-2023 Envivo Software*

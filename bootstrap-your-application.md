@@ -28,5 +28,3 @@ Application.Run(mainForm);
 ```
 
 Run this application, and you should see an empty workbench.
-
-*Copyright © 2022-2023 Envivo Software*

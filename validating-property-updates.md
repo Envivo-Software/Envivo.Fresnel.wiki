@@ -82,5 +82,3 @@ public class NameInfo
 When you run the prototype again, the domain rule will execute at run-time. In the UI, the errors will appear like so:
 
 ![](images/validating-property-updates-using-specifications.png)
-
-*Copyright © 2022-2023 Envivo Software*

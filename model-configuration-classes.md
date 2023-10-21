@@ -45,6 +45,3 @@ This may cause issues if you perform a [symbolic rename](https://learn.microsoft
 
 ## ⚠ Warning
 [Model configurations classes](model-configuration-classes) **override** [inline configurations](inline-configuration-attributes). Fresnel does not support mixing of the two configuration techniques.  
-
-
-*Copyright © 2022-2023 Envivo Software*

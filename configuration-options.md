@@ -391,5 +391,3 @@ AllowMultiple = false)]
 ```
 
 Used on properties or parameters whose values are mandatory.
-
-*Copyright © 2022-2023 Envivo Software*
