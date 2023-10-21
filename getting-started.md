@@ -7,4 +7,5 @@
 - Visual Studio 2022, with Workloads:
   - .NET Desktop Development
   - .NET Multi-platform App UI Development
-- **OR** Visual Studio Code with C# extension
+- **OR** Visual Studio Code with:
+  - C# Dev Kit
