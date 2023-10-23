@@ -6,6 +6,13 @@
   <img alt="Fresnel for .NET" src="https://www.envivo.co.uk/images/color_fg_transparent_bg_for_docs.png">
 </picture>
 
+
+Fresnel is a .NET library that accelerates the discovery, analysis, and design phase of projects using **Domain Driven Design**.
+
+Build .NET domain models that run as *interactive prototypes*, then use those prototypes to *explore* the domain model with your team and your Domain Experts.
+
+Fresnel is built on .NET 7 and Blazor.
+
 <!-- Begin _Sidebar.md section (paste it's contents here) -->
 
 - [Getting started](getting-started)
