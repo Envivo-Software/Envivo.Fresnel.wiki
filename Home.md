@@ -11,7 +11,7 @@ Fresnel is a .NET library that accelerates the discovery, analysis, and design p
 
 Build .NET domain models that run as *interactive prototypes*, then use those prototypes to *explore* the domain model with your team and your Domain Experts.
 
-Fresnel is built on .NET 7 and Blazor.
+Fresnel is built using Blazor on .NET 8.
 
 <!-- Begin _Sidebar.md section (paste it's contents here) -->
 
