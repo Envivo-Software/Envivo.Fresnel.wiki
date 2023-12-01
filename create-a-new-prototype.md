@@ -25,7 +25,7 @@ C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Templates 👈
 The following template packages will be installed:
    Envivo.Fresnel.Templates
 
-Success: Envivo.Fresnel.Templates::1.2.0 installed the following templates:
+Success: Envivo.Fresnel.Templates::1.3.0 installed the following templates:
 Template Name                   Short Name        Language  Tags
 ------------------------------  ----------------  --------  -----------------------------
 Fresnel Domain Model Prototype  fresnelprototype  [C#]      WinForms/Blazor/DDD/Prototype
@@ -54,8 +54,10 @@ Directory of c:\repos\MyFresnelPrototype
 28/09/2023  19:47             1,623 Fresnel.Templates.Prototype.sln
 ```
 5. Open the project:
-  - **Visual Studio users:** open the file `Fresnel.Templates.Prototype.sln`
-  - **Visual Studio Code users:** open the folder `MyFresnelPrototype`
+  - **Visual Studio 2022** users:
+    - Open the file `Fresnel.Templates.Prototype.sln`
+  - **Visual Studio Code** users: 
+    - Open the folder `MyFresnelPrototype`
  
 6. Click *Run* and you will see a basic prototype:
 ![](images/default-prototype-workbench.png)
