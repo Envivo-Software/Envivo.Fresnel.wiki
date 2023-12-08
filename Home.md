@@ -30,7 +30,8 @@ Fresnel is built using Blazor on .NET 8.
   - [Entities](entities)
   - [Aggregate Roots](aggregate-roots)
   - [Aggregate References](aggregate-references)
-
+  - [Value Objects](value-objects)
+  
 - [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
