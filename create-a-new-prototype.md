@@ -1,65 +1,76 @@
 # Create a new prototype
 
-1. Open a new **Visual Studio Command Prompt**, and navigate to your source code folder:
+1. Open a new **DotNet Command Prompt** (or shell), and navigate to your source code folder:
 ```
-**********************************************************************
-** Visual Studio 2022 Developer Command Prompt v17.6.0-pre.6.0
-** Copyright (c) 2022 Microsoft Corporation
-**********************************************************************
-
-> cd C:\repos
+> cd <my_repo_folder>
 ```
 
 2. Create a folder for the new prototype:
 ```
-C:\repos> mkdir MyFresnelPrototype 👈
-C:\repos> cd MyFresnelPrototype    👈
+> mkdir MyFresnelPrototype 👈
+> cd MyFresnelPrototype    👈
 ```
 
 3. Install the template from Nuget, then use it to generate a new solution:
 ```
-C:\repos\MyFresnelPrototype> dotnet new install Envivo.Fresnel.Templates 👈
+> dotnet new install Envivo.Fresnel.Templates 👈
 ```
 
 ```
 The following template packages will be installed:
    Envivo.Fresnel.Templates
 
-Success: Envivo.Fresnel.Templates::1.3.0 installed the following templates:
-Template Name                   Short Name        Language  Tags
-------------------------------  ----------------  --------  -----------------------------
-Fresnel Domain Model Prototype  fresnelprototype  [C#]      WinForms/Blazor/DDD/Prototype
+Success: Envivo.Fresnel.Templates::2.0.0 installed the following templates:
+Template Name                   Short Name                     Language     Tags
+------------------------------  -----------------------------  -----------  ----------------------------
+Fresnel Domain Model Prototype  fresnel-prototype-webassembly  [C#]         WebAssembly/Blazor/DDD/Prototype
+Fresnel Domain Model Prototype  fresnel-prototype-winforms     [C#]         WinForms/Blazor/DDD/Prototype
 ```
 
-4. Create an empty prototype project:
+4. Create a new prototype
+
 ```
-c:\repos\MyFresnelPrototype> dotnet new fresnelprototype 👈
+> dotnet new fresnel-prototype-winforms 👈
 ```
 ```
 The template "Fresnel Domain Model Prototype" was created successfully.
 ```
 
 You will now have a new solution in your folder:
+   
 ```
-c:\repos\MyFresnelPrototype> dir
+> dir
 
 Directory of c:\repos\MyFresnelPrototype
 
-28/09/2023  19:47    <DIR>          .
-28/09/2023  19:47    <DIR>          ..
-28/09/2023  19:47    <DIR>          .vscode
-28/09/2023  19:47    <DIR>          DesktopApp
-28/09/2023  19:47    <DIR>          DomainModel
-28/09/2023  19:47    <DIR>          DomainModel.Tests
-28/09/2023  19:47             1,623 Fresnel.Templates.Prototype.sln
+31/12/2023  14:00    <DIR>          .
+31/12/2023  14:00    <DIR>          ..
+31/12/2023  14:00    <DIR>          .vscode
+31/12/2023  14:00    <DIR>          AppLauncher
+31/12/2023  14:00    <DIR>          DomainModel
+31/12/2023  14:00    <DIR>          DomainModel.Tests
+31/12/2023  14:00             2,131 Fresnel.Templates.Prototype.WinForms.sln
 ```
-5. Open the project:
-  - **Visual Studio 2022** users:
-    - Open the file `Fresnel.Templates.Prototype.sln`
-  - **Visual Studio Code** users: 
+
+
+5. Open the project in your IDE:
+  - **Visual Studio 2022**:
+    - Open the solution file `MyFresnelPrototype\Fresnel.Templates.Prototype.WinForms.sln`
+  - **Visual Studio Code**: 
     - Open the folder `MyFresnelPrototype`
- 
-6. Click *Run* and you will see a basic prototype:
+ - **JetBrains Rider**: 
+    - Open the folder `MyFresnelPrototype`
+
+6. Hit *Run* and you will see a basic prototype:
+   
 ![](images/default-prototype-workbench.png)
 
-You are now ready to [start building your model!](basic-development-workflow)
+## WebAssembly prototypes
+
+Follow the same steps as above, but replace step 4 with the following:
+
+```
+> dotnet new fresnel-prototype-webassembly 👈
+```
+
+[Learn more about](choosing-between-winforms-vs-webassembly) the differences between **WinForms** and **WebAssembly** prototypes.
