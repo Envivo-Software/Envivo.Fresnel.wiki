@@ -2,7 +2,7 @@
 
 You can turn some features on (or off) in the bootstrap process. Not all features may be available with your version of the software.
 
-Within the **WinForms** project, open the `Project.cs` file to reveal the bootstrapper code.  Here, you can use the `WithFeature` commands like so: 
+Within the **AppLauncher** project, open the `Project.cs` file to reveal the bootstrapper code.  Here, you can use the `WithFeature` commands like so: 
 
 ```
 using Envivo.Fresnel.Features; //👈

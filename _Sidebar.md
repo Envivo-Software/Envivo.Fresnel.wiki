@@ -2,6 +2,7 @@
 
 - [Getting started](getting-started)
 
+  - [Choosing a run-time mode](choosing-runtime-mode)
   - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
   - [Enabling Features](enabling-features)

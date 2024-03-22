@@ -17,6 +17,7 @@ Fresnel is built using Blazor on .NET 8.
 
 - [Getting started](getting-started)
 
+  - [Choosing a run-time mode](choosing-runtime-mode)
   - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
   - [Enabling Features](enabling-features)
@@ -25,13 +26,13 @@ Fresnel is built using Blazor on .NET 8.
   - [Scoping and Inheritance](scoping-and-inheritance)
   - [Bounded Contexts](bounded-contexts)
   - [Subdomains](subdomains)
-  
+
 - Objects
   - [Entities](entities)
   - [Aggregate Roots](aggregate-roots)
   - [Aggregate References](aggregate-references)
   - [Value Objects](value-objects)
-  
+
 - [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
@@ -64,6 +65,5 @@ Fresnel is built using Blazor on .NET 8.
 
 - Testing your model
   - [Automated testing with LiteBDD](automated-testing-liteBDD)
-
 
 <!-- End _Sidebar.md section -->

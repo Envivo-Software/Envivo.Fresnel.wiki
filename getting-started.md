@@ -4,8 +4,10 @@
 
 - Windows 10 or above
 - .NET 8
-- Visual Studio 2022, with Workloads for:
+### Supported IDEs:
+- Visual Studio 2022, with workloads for:
   - .NET Desktop Development
   - .NET Multi-platform App UI Development
-- **OR** Visual Studio Code with:
+- Visual Studio Code with:
   - C# Dev Kit
+- JetBrains Rider
