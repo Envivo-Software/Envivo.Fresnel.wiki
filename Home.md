@@ -21,6 +21,7 @@ Fresnel is built using Blazor on .NET 8.
   - [Create a new prototype](create-a-new-prototype)
   - [Basic development workflow](basic-development-workflow)
   - [Enabling Features](enabling-features)
+  - [Help and examples](help-and-examples)
 
 - [Building your Model](building-your-model)
   - [Scoping and Inheritance](scoping-and-inheritance)
@@ -54,7 +55,7 @@ Fresnel is built using Blazor on .NET 8.
   - [Factories](factories)
   - [Domain Services](domain-services)
   - [Repositories](repositories)
-    - [Using a data store](using-a-data-store)
+    - [See 'Objects and Persistence'](objects-and-persistence)
     - [Paged Filtering](paged-filtering)
 
 - Configuring your Model
