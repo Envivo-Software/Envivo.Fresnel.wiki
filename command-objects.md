@@ -12,7 +12,7 @@ public class CommandSampleWithObjects : ICommandObject  //👈
     public Guid Id { get; set; }
 
     [AllowedOperations(canAdd: false, canRemove: false, canClear: false)]
-    public ICollection<BasicObject> AllAvailableObjects { get; } = new List<BasicObject>();
+    public ICollection<BasicObject> AllAvailableObjects { get; } = [];
 
     /// <summary>
     /// Items selected from this set are not available in Set B

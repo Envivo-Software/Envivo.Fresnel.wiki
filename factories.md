@@ -16,17 +16,17 @@ public class CustomerFactory : IFactory<Customer> //👈
     {
         var customer = new Customer
         {
-            Name = new NameInfo(),
-            Address = new Address(),
-            Phone = new PhoneNumber(),
-            WebUser = new WebUser
+            Name = new(),
+            Address = new(),
+            Phone = new(),
+            WebUser = new
             {
                 State = UserState.New,
             },
-            Account = new Account
+            Account = new
             {
                 OpenedOn = DateTime.Now,
-                BillingAddress = new Address(),
+                BillingAddress = new(),
             },
         };
         customer.WebUser.Customer = customer;
