@@ -16,7 +16,7 @@ public class ShoppingCart : IAggregateRoot
     /// </summary>
     [Relationship(RelationshipType.Owns)]
     [UI(isShownInline: true)]
-    public ICollection<ShoppingCartItem> Items { get; set; } = new List<ShoppingCartItem>();  //👈
+    public ICollection<ShoppingCartItem> Items { get; set; } = []; //👈
 
     ...
 }
@@ -37,7 +37,7 @@ These relationships are declared using the `Relationship` attribute, like so:
 
 ```csharp
     [Relationship(RelationshipType.Owns)] //👈
-    public ICollection<OrderItem> OrderItems { get; set; } = new List<>(OrderItem);
+    public ICollection<OrderItem> OrderItems { get; set; } = [];
 ```
 
 ### “Has” relationship
@@ -107,7 +107,7 @@ public class ShoppingCart : IAggregateRoot
 {
     [Relationship(RelationshipType.Owns)]
     [Collection(addMethodName : nameof(AddToItems), removeMethodName : nameof(RemoveFromItems))] //👈
-    public ICollection<OrderItem> OrderItems { get; set; } = new List<>(OrderItem);
+    public ICollection<OrderItem> OrderItems { get; set; } = [];
 
     public void AddToItems(ShoppingCartItem itemToAdd) //👈
     {
@@ -126,6 +126,32 @@ public class ShoppingCart : IAggregateRoot
 At run-time, Fresnel will use these custom methods to add or remove collection elements.
 
 Both options have their pros and cons, so use the one that best fits your model.
+
+## Customising the UI
+### Table columns
+To restrict the columns that are shown, decorate the property with the `CollectionAttribute.VisibleColumnNames` attribute. You can also control the _order_ of the columns:
+
+```csharp
+{
+    ...
+    [Collection(visibleColumnNames: [nameof(ShoppingCartItem.Product), //👈
+                                     nameof(ShoppingCartItem.Quanity), 
+                                     nameof(ShoppingCartItem.Price)])]
+    public ICollection<OrderItem> OrderItems { get; set; } = [];
+}
+```
+![](images/collections-visible-columns.png)
+
+### Expandable rows
+Sometimes conversations flow easier if a collection item can be expanded directly inside the table. To do this, use the `CollectionAttribute.CanExpandRows` attribute:
+```csharp
+{
+    ...
+    [Collection(canExpandRows: true)] //👈
+    public ICollection<OrderItem> OrderItems { get; set; } = [];
+}
+```
+![](images/collections-expandable-rows.png)
 
 ## 💡 Developer Tips
 
