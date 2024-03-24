@@ -3,7 +3,7 @@
 Now that you have an empty framework in place, you can start building out your model!
 
 1. Add new classes (or modify existing ones) in your **DomainModel** project
-2. Run the **DesktopApp** project
+2. Run the **AppLauncher** project
 3. Play with the objects within the UI  
   3.1. From the main Library, find the **class** that you want to explore:
   ![](images/workbench-library.png)
