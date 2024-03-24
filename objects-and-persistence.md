@@ -54,16 +54,6 @@ public class ProductRepository : IRepository<Product> //👈
     {
         return _InMemoryRepository.DeleteAsync(aggregateRoot);
     }
-
-    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.LockAsync(aggregateRoot);
-    }
-
-    public Task UnlockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.UnlockAsync(aggregateRoot);
-    }
 }
 ```
 

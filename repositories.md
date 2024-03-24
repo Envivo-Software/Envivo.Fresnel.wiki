@@ -58,27 +58,6 @@ public class ProductRepository : IRepository<Product> //👈
     {
         return _InMemoryRepository.DeleteAsync(aggregateRoot);
     }
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <param name="aggregateRoot"></param>
-    /// <returns></returns>
-    public Task<IAggregateLock> LockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.LockAsync(aggregateRoot);
-    }
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <param name="aggregateRoot"></param>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
-    public Task UnlockAsync(Product aggregateRoot)
-    {
-        return _InMemoryRepository.UnlockAsync(aggregateRoot);
-    }
 }
 ```
 
