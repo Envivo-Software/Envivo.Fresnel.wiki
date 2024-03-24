@@ -98,34 +98,12 @@ Note: These only work if:
 - the Fresnel UI supports the HTML5 control
 - the applied property or parameter has a suitable type
 
-| Value |
-| ----- |
-| Checkbox |
-| Color |
-| Currency |
-| Date |
-| DateTimeLocal |
-| Email |
-| File |
-| Html |
-| Image |
-| Month |
-| Number |
-| Password |
-| PostalCode |
-| Radio |
-| Range |
-| Search |
-| Select |
-| Switch |
-| Telephone |
-| Text |
-| TextArea |
-| Time |
-| TimeDuration |
-| Upload |
-| Url |
-| Week |
+| Values | | | | | | |
+| ----- |-|-|-|-|-|-|
+| Checkbox | Color | Currency | Date | DateTimeLocal | Email | File |
+| Html | Image | Month | Number | Password | PostalCode | Radio |
+| Range | Search | Select | Switch  Telephone | Text | TextArea | Time |
+| TimeDuration | Upload | Url | Week |
 
 ### `Envivo.Fresnel.ModelAttributes.VisibilityAttribute`
 
@@ -147,8 +125,8 @@ IsVisibleInLibrary | Determines if the class is shown in the Library panel | boo
 
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
-IconHtml | The emoji or icon to be shown | string | true |
-HtmlColour | The HTML colour to be used | string | true |
+HtmlColour | The HTML colour to be used | string | null |
+IconHtml | The emoji or icon to be shown | string | null |
 
 
 ## System.ComponentModel Attributes
@@ -176,107 +154,6 @@ Required on the `Version` property, to so that the underlying data provider can 
 AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Method | AttributeTargets.Parameter,
 AllowMultiple = false)]
 ```
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-| DataType | Determines how the property/parameter is rendered in the UI | DataType |  |
-
-select from. | Type | |
-
-### `Envivo.Fresnel.ModelAttributes.HiddenMembersAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Class)]
-```
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-| Names | A list of property names that should be hidden in the UI. Note that this is a global list, and applies to **all** classes/members within your model | string[] |  |
-
-### `Envivo.Fresnel.ModelAttributes.RelationshipAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
-```
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-| Type | Determines whether objects can be created or added to a property (or collection). See [Object Properties](object-properties) and [Collection Properties](collection-properties) for examples. | RelationshipType | Has |
-
-#### _`RelationshipType` values_
-
-| Value | Description |
-|-------|-------------|
-| Has | Aka Aggregation. This object is related to the property's content(s). Deleting this object will not affect these contents. |
-| Owns | Aka Composition. This object owns the properties content(s) . Deleting this object should delete the contents too. |
-| OwnedBy | This object is owned by the property's content. This is only relevant for objects, not collections. |
-
-### `Envivo.Fresnel.ModelAttributes.UIAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
-```
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-| RenderOption | Determines how the object property is rendered in the panel | UiRenderOption | SeparateTabExpanded |
-| PreferredControl | Uses a specific HTML control to render the property or parameter | UiControlType | None |
-| TrueValue | The text value to use for boolean TRUE | string | "Yes" |
-| FalseValue | The text value to use for boolean FALSE | string | "No" |
-| DecimalPlaces | The number of decimal places to show for decimal and float numbers | int | 3 |
-
-#### _`UiRenderOption` values_
-
-| Value | Description |
-| ----- | ----------- |
-| InlineSimple | The object is show as a single entry |
-| InlineExpanded | The object's properties are expanded |
-| SeparateTabExpanded | The object's properties are shown in a separate tab |
-
-#### _`UiControlType` values_
-
-Note: These only work if:
-- the Fresnel UI supports the HTML5 control
-- the applied property or parameter has a suitable type
-
-| Value |
-| ----- |
-| Checkbox |
-| Color |
-| Currency |
-| Date |
-| DateTimeLocal |
-| Email |
-| File |
-| Html |
-| Image |
-| Month |
-| Number |
-| Password |
-| PostalCode |
-| Radio |
-| Range |
-| Search |
-| Select |
-| Switch |
-| Telephone |
-| Text |
-| TextArea |
-| Time |
-| TimeDuration |
-| Upload |
-| Url |
-| Week |
-
-### `Envivo.Fresnel.ModelAttributes.VisibilityAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Method | AttributeTargets.Parameter)]
-```
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-IsVisible | Determines if the class or member is visible in the UI | bool | true |
 
 ## System.ComponentModel Attributes
 
