@@ -31,7 +31,7 @@ Fresnel Domain Model Prototype  fresnel-prototype-webassembly  [C#]      WebAsse
 4. Create a new prototype ([see here for the different runtime modes](choosing-runtime-mode))
 
 ```
-> dotnet new fresnel-prototype-[runtime] 👈
+> dotnet new fresnel-prototype-[winforms|webserver|webassembly] 👈 // choose appropriate version
 ```
 ```
 The template "Fresnel Domain Model Prototype" was created successfully.
