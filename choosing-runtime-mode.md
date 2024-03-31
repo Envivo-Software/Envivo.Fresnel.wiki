@@ -9,7 +9,7 @@ We recommend using the Desktop version whenever possible, as it offers much fast
 
 | | Desktop | SSR+Streaming  | WASM
 | :- | :-: | :-: | :-: |
-| Nuget package | `fresnel.blazor` | `fresnel.webserver` | `fresnel.webassembly` |
+| Nuget package | `Envivo.Fresnel` | `Envivo.Fresnel.WebServer` | `Envivo.Fresnel.WebAssembly` |
 | Fast startup time | ✔ | ✔ | |
 | Fast UI | ✔ | ✔ | |
 | Ease of debugging  | ✔ | ✔ | |
