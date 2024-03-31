@@ -1,6 +1,6 @@
 # Model Configuration Classes
 
-As an alternative to applying `Attributes` [directly to classes and members](inline-configuration-attributes), you may configure your model using _Model Configuration Classes_. If you prefer to keep your model classes devoid of clutter (or you are using non-Fresnel model classes), consider this technique.
+As an alternative to [decorating classes and members with `Atttributes`](model-configuration-attributes), you may configure your model using _Model Configuration Classes_. If you prefer to keep your model classes devoid of clutter (or you are using non-Fresnel model classes), consider this technique.
 
 Create a single class that inherits from  `Envivo.Fresnel.ModelAttributes.Config.ModelConfigBase`. Then use the `ConfigureClass<T>` method to apply your custom configurations:
 
@@ -41,7 +41,7 @@ ConfigureClass<ObjectWithCustomNames>(new DisplayNameAttribute("Custom Names"))
 
 At this time, _parameter names_ must be specified as strings.
 
-This may cause issues if you perform a [symbolic rename](https://learn.microsoft.com/en-us/visualstudio/ide/reference/rename?view=vs-2022) within the code, and then forget to change your configuration class. In these cases it may be safer to use [Inline Configuration Attributes](inline-configuration-attributes).
+This may cause issues if you perform a [symbolic rename](https://learn.microsoft.com/en-us/visualstudio/ide/reference/rename?view=vs-2022) within the code, and then forget to change your configuration class. In these cases it may be safer to use [Model Configuration Attributes](model-configuration-attributes).
 
-## ⚠ Warning
-[Model configurations classes](model-configuration-classes) **override** [inline configurations](inline-configuration-attributes). Fresnel does not support mixing of the two configuration techniques.  
+## 💡 Note:
+If a class or member is configured with both a [attribute decoration](model-configuration-attributes) ***and*** a [configuration class](model-configuration-classes), the ***decorated*** Attribute takes precedence.  

@@ -1,6 +1,6 @@
 # Configuration Options
 
-See the [Inline Configuration Attributes](inline-configuration-attributes) and [Model Configuration Classes](model-configuration-classes) sections to see how these configurations are applied to your model.
+See the [Model Configuration Attributes](model-configuration-attributes) and [Model Configuration Classes](model-configuration-classes) sections to see how these configurations are applied to your model.
 
 These options are used to configure UI display and behaviour:
 

@@ -55,12 +55,12 @@ Fresnel is built using Blazor on .NET 8.
   - [Factories](factories)
   - [Domain Services](domain-services)
   - [Repositories](repositories)
-    - [See 'Objects and Persistence'](objects-and-persistence)
+    - [Objects and Persistence](objects-and-persistence)
     - [Paged Filtering](paged-filtering)
 
 - Configuring your Model
 
-  - [Inline Configuration Attributes](inline-configuration-attributes)
+  - [Model Configuration Attributes](model-configuration-attributes)
   - [Model Configuration Classes](model-configuration-classes)
   - [Configuration Options](configuration-options)
 
