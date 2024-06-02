@@ -151,7 +151,11 @@ Sometimes conversations flow easier if a collection item can be expanded directl
     public ICollection<OrderItem> OrderItems { get; set; } = [];
 }
 ```
+Clicking the button in the first column allows you to expand and collapse the row:
 ![](images/collections-expandable-rows.png)
+
+Note that only the top-level properties are shown in the expanded view. To see all of the detail, the item must be opened into it's own explorer panel:
+
 
 ## 💡 Developer Tips
 
