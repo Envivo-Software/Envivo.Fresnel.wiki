@@ -9,7 +9,7 @@ The UI will show namespaces as sections, and their classes as sub-items:
 In the above example, we have several subdomains, including _Contacts_, _Customer Accounts_, _Shopping_, and _Stock_. The classes related to each subdomain can be expanded further, to show their available operations.
 
 ## Namespace tooltips
-You can add help documentation to namespaces. Fresnel supports the `NamespaceDoc` convention (as used by 3rd-party tools such as [Sandcastle]() or [???]()).
+You can add help documentation to namespaces. Fresnel supports the `NamespaceDoc` convention (as used by 3rd-party tools such as [Sandcastle](https://github.com/EWSoftware/SHFB) or [DocFX](https://dotnet.github.io/docfx/)).
 
 Within the code, create a `NamespaceDoc` class like so:
 ```csharp
@@ -23,7 +23,7 @@ namespace Acme.OnlineShopping.Contacts
 }
 ```
 
-The Library panel would show this:
+The Library panel would then show this:
 ![](images/subdomain-namespaces-customisation.png)
 
 ## 💡 Developer Tips
