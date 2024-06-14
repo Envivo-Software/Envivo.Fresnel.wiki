@@ -8,7 +8,7 @@ To improve performance, the UI can *lazy-load* the collection property using the
 
 1. Create a ***context dependent** [`QuerySpecification`](query-specifications)*
 
-```
+```csharp
 public class PaymentAccountPaymentsQuerySpecification : IQuerySpecification<Payment>👈
 {
     public PaymentAccountPaymentsQuerySpecification(DbContext myRepo)
@@ -26,7 +26,7 @@ public class PaymentAccountPaymentsQuerySpecification : IQuerySpecification<Paym
 ```
 
 2. Modify the Aggregate Root so that it loads the collection on-demand:
-```
+```csharp
 public class Payment: IAggregateRoot
 {
    ...
