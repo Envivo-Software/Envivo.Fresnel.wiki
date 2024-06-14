@@ -28,3 +28,9 @@ This service appears in the navigation panel, and the action appears as a sub-op
 ![](images/domain-services-method.png)
 
 Methods on Domain Services may also accept parameters and other dependencies. See the [Methods](methods) section for more information.
+
+## Triggering Domain Services from Objects
+
+Domain Services can keep code clean, by maintaining separation between the **Object** (data) and the **operations** (logic).
+
+But when exploring domain concepts with people, it helps if the actions are *visually linked directly* to the domain Objects. You can see an example of this in the [Methods with Dependencies](methods#methods-with-dependencies) section.
