@@ -22,6 +22,7 @@
 - [Properties](properties)
   - [Object Properties](object-properties)
   - [Collection Properties](collection-properties)
+      - [Relational Queries](collection-relational-queries)
   - [How Relationships affect the UI](relationships-affect-on-ui)
   - [Enum Properties](enum-properties)
   - [Validating property updates](validating-property-updates)

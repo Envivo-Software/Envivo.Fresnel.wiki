@@ -70,6 +70,14 @@ These options are used to configure UI display and behaviour:
 | Owns | (aka Composition) This object owns the properties content(s) . Deleting this object should delete the contents too. |
 | OwnedBy | This object is owned by the property's content. This is only relevant for objects, not collections. |
 
+### `Envivo.Fresnel.ModelAttributes.RelationalQueryAttribute`
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+```
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| Type | The [QuerySpecification](query-specifications) used to load the content of the associated Collection property. Aka *on-demand* or *lazy-loading*. | Type |
+
 ### `Envivo.Fresnel.ModelAttributes.UIAttribute`
 
 ```csharp
