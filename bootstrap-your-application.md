@@ -9,6 +9,7 @@ using DomainModel;
 using Envivo.Fresnel.Bootstrap.WinForms;
 using Envivo.Fresnel.Features;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using System;
 using System.Threading;
 using System.Windows.Forms;
@@ -19,18 +20,24 @@ Thread.CurrentThread.SetApartmentState(ApartmentState.STA);
 
 ApplicationConfiguration.Initialize();
 
-var myDomainClass = typeof(MyAggregateRoot);
+var builder = new HostApplicationBuilder(args);
 
-var mainForm =
-    new BlazorWinFormBuilder()
-    .WithModelAssembly(myDomainClass.Assembly)
+builder.AddFresnel(opt =>
+{
+    opt
+    .WithModelAssemblyFrom<MyAggregateRoot>()
     .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
-    .WithFileLogging()
-    .WithServices(new ServiceCollection())
-    .Build(args);
+    .WithDefaultFileLogging()
+    ;
+});
 
+var host = builder.Build();
+
+var mainForm = host.Services.GetService<BlazorWinForm>();
 Application.Run(mainForm);
 ```
+
+
 
 ## WebServer + Streaming:
 ```csharp
@@ -39,34 +46,52 @@ using Envivo.Fresnel.Bootstrap.WebServer;
 using Envivo.Fresnel.Features;
 using Microsoft.Extensions.DependencyInjection;
 
-var myDomainClass = typeof(MyAggregateRoot);
+var builder = WebApplication.CreateBuilder(args);
 
-var app =
-    new ServerApplicationBuilder()
-    .WithModelAssembly(myDomainClass.Assembly)
+builder.AddFresnel(opt =>
+{
+    opt
+    .WithModelAssemblyFrom<MyAggregateRoot>()
     .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
-    .WithFileLogging()
-    .Build(args);
+    .WithDefaultFileLogging()
+    ;
+
+    builder.Services.AddLogging();
+});
+
+var app = builder.Build();
+
+app.UseFresnel();
+app.UseHttpsRedirection();
+app.UseAntiforgery();
 
 await app.RunAsync();
 ```
+
+
 
 ## WebAssembly:
 ```csharp
 using DomainModel;
 using Envivo.Fresnel.Bootstrap.WebAssembly;
 using Envivo.Fresnel.Features;
+using WebAssemblyHostBuilder = Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder;
 
-var myDomainClass = typeof(MyAggregateRoot);
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
-var app =
-    new WebAssemblyHostBuilder()
-    .WithModelAssembly(myDomainClass.Assembly)
+builder.AddFresnel(opt =>
+{
+    opt
+    .WithModelAssemblyFrom<MyAggregateRoot>()
     .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
-    .WithFileLogging()
-    .Build(args);
+    ;
+});
 
-await app.RunAsync();
+var host = builder.Build();
+
+host.UseFresnel();
+
+await host.RunAsync();
 ```
 
 Run this application, and you should see an empty workbench.

@@ -16,12 +16,16 @@ Ideally, each Bounded Context (BC) is mapped to a single .NET assembly (i.e. .NE
 var typeFromBoundedContext1 = typeof(Acme.OnlineShopping.CustomerAccounts.Customer);
 var typeFromBoundedContext2 = typeof(SampleModelForDocs.BasicPropertyTypes);
 
-var mainForm =
-	new BlazorWinFormBuilder()
-	.WithServices(serviceCollection)
+var builder = new HostApplicationBuilder(args);
+
+builder.AddFresnel(opt =>
+{
+    opt
 	.WithModelAssembly(typeFromBoundedContext1.Assembly) //👈
 	.WithModelAssembly(typeFromBoundedContext2.Assembly) //👈
-	.Build();
+	...
+    ;
+});
 ```
 
 ## 💡 Developer Tips
