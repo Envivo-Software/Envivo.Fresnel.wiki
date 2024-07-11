@@ -1,4 +1,4 @@
-# Configuration Options
+# Configuration Attributes & Options
 
 See the [Model Configuration Attributes](model-configuration-attributes) and [Model Configuration Classes](model-configuration-classes) sections to see how these configurations are applied to your model.
 
@@ -19,6 +19,19 @@ These options are used to configure UI display and behaviour:
 | CanRemove | Determines if user the can remove objects from the property | bool | true |
 | CanClear | Determines if user the can clear the property | bool | true |
 | CanInvoke | Determines if user the can invoke the method | bool | true |
+
+### `Envivo.Fresnel.ModelAttributes.CollectionAttribute`
+
+```csharp
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| AddMethodName | The name of the Method that adds an item to the collection | string |  |
+| CanExpandRows | Determines if collection tables support inline row expansion | bool | false |
+| RemoveMethodName | The name of the Method that removes an item from the collection | string |  |
+| VisibleColumnNames | Only shows columns that match the named properties in this array | string[] |  |
 
 ### `Envivo.Fresnel.ModelAttributes.FilterQuerySpecificationAttribute`
 
@@ -70,13 +83,13 @@ These options are used to configure UI display and behaviour:
 | Owns | (aka Composition) This object owns the properties content(s) . Deleting this object should delete the contents too. |
 | OwnedBy | This object is owned by the property's content. This is only relevant for objects, not collections. |
 
-### `Envivo.Fresnel.ModelAttributes.RelationalQueryAttribute`
+### `Envivo.Fresnel.ModelAttributes.RelationalQuerySpecificationAttribute`
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
 ```
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
-| Type | The [QuerySpecification](query-specifications) used to load the content of the associated Collection property. Aka *on-demand* or *lazy-loading*. | Type |
+| SpecificationType | The [QuerySpecification](query-specifications) used to load the content of the associated Collection property. Aka *on-demand* or *lazy-loading*. | Type |
 
 ### `Envivo.Fresnel.ModelAttributes.UIAttribute`
 
@@ -133,8 +146,8 @@ IsVisibleInLibrary | Determines if the class is shown in the Library panel | boo
 
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
-HtmlColour | The HTML colour to be used | string | null |
-IconHtml | The emoji or icon to be shown | string | null |
+HtmlColour | The HTML colour to be used | string | |
+IconHtml | The emoji or icon to be shown | string | |
 
 
 ## System.ComponentModel Attributes
@@ -191,7 +204,7 @@ Required on the `Version` property, to so that the underlying data provider can 
 |----------|-------------|------|---------|
 | value | The default values used for the property/parameter in the UI | Any | |
 
-It is also possible to provide values that are non-constant. In this example, we specify an IValueProvider that returns the current date/time:
+It is also possible to provide values that are calculated at run-time. In this example, we specify an `IValueProvider` that returns the current date/time:
 
 First, create a custom _Value Provider_:
 ```csharp
@@ -209,7 +222,7 @@ Now apply the 'DefaultValueAttribute' to the property:
 public DateTime OrderPlacementDate { get; set; }
 ```
 
-At run-time, the 'DateTimeValueProvider' will be used whenever the property appears for a transient instance.
+At run-time, the `DateTimeValueProvider` will be used whenever the property appears for a transient instance.
 
 ### `System.ComponentModel.DataAnnotations.DisplayAttribute`
 
@@ -221,7 +234,11 @@ AllowMultiple = false)]
 
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
-| AutoGenerateField | Determines if the property/parameter is visible in the UI | bool | false |
+| AutoGenerateField | Determines if the property/parameter is visible in the UI | bool | true |
+| DisplayName | Overrides the name shown in the UI | string | |
+| GroupName | Members that share the same `GroupName` value will appear together | string | |
+| Order | Used to enforce the sequence of members in the UI | integer | |
+| Prompt | The text to show when the UI field is empty | string | |
 
 ### `System.ComponentModel.DataAnnotations.DisplayFormatAttribute`
 
@@ -232,6 +249,18 @@ AllowMultiple = false)]
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
 | DataFormatString | The format string for rendering the property/parameter value | string |  |
+
+### `System.ComponentModel.DataAnnotations.DisplayNameAttribute`
+
+```csharp
+[AttributeUsage(
+AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.Method | AttributeTargets.Class,
+AllowMultiple = false)]
+```
+
+| Property | Description | Type | Default |
+|----------|-------------|------|---------|
+| Name | Same as `DisplayAttribute.DisplayName` | string | |
 
 ### `System.ComponentModel.DataAnnotations.MaxLengthAttribute`
 
