@@ -19,7 +19,7 @@ public AssociatedObject NoRelationshipAndInlineSimple { get; set; } = new();
 
 ## `RelationshipType.Has` + `UiRenderOption.InlineSimple`:
 
-These properties are rendered as a single line. To see or edit the details, click the *View* button.
+These properties are rendered as a single line using the object's `ToString()`. To see or edit the details, click the *View* button.
 
 ```csharp
 [Relationship(RelationshipType.Has)] //👈
