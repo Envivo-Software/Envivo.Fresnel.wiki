@@ -63,9 +63,12 @@ Fresnel is built using Blazor on .NET 8.
 
   - [Model Configuration Attributes](model-configuration-attributes)
   - [Model Configuration Classes](model-configuration-classes)
-  - [Configuration Options](configuration-options)
+  - [Configuration Attributes & Options](configuration-options)
 
 - Testing your model
   - [Automated testing with LiteBDD](automated-testing-liteBDD)
+
+- Other features
+  - [User feedback forms](user-feedback-forms)
 
 <!-- End _Sidebar.md section -->
