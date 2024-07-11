@@ -4,7 +4,7 @@ Aggregates with large contents can lead to poor performance, if you attempt to f
 
 A typical example is **Account** and **Payments**, where the **Account** may *own* hundreds (or thousands) of **Payment** objects.
 
-To improve performance, the UI can *lazy-load* the collection property using the `RelationalQueryAttribute`.
+To improve performance, the UI can *lazy-load* the collection property using the `RelationalQuerySpecificationAttribute`.
 
 1. Create a ***context dependent** [`QuerySpecification`](query-specifications)*
 
@@ -25,19 +25,19 @@ To improve performance, the UI can *lazy-load* the collection property using the
     }
     ```
 
-2. Modify the Aggregate Root so that it loads the collection on-demand:
+2. Modify the ***aggregate root*** so that it loads the collection on-demand:
     ```csharp
     public class Account : IAggregateRoot
     {
-    ...
+        ...
 
         [Relationship(RelationshipType.Owns]]
         [Ui(UiRenderOption.SeparateTabExpanded)]
-        [RelationalQuery(typeof(AccountPaymentsQuerySpecification)]👈
+        [RelationalQuerySpecification(typeof(AccountPaymentsQuerySpecification)]👈
         public ICollection<Payment> Payments { get; set; } = [];
-    ...
+        ...
     }
     ```
 
 ## 💡 Developer Tips
-`RelationalQueryAttribute` reminds you that the property's contents should be stored separately from the main aggregate, and eplicitly loaded when needed.
+`RelationalQuerySpecificationAttribute` reminds you that the property's contents should be stored separately from the main aggregate, and eplicitly loaded when needed.
