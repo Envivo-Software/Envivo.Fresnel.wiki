@@ -49,7 +49,8 @@ Fresnel is built using Blazor on .NET 8.
 
 - [Objects and Persistence](objects-and-persistence)
   - [Consistency Checks](consistency-checks)
-  
+  - [Unit of Work](unit-of-work)
+
 - [Dependencies](dependencies)  
   - [Specifications](specifications)
   - [Query Specifications](query-specifications)
