@@ -1,6 +1,6 @@
 # Objects and Persistence
 
-By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a [data store](using-a-data-store), you'll need the two following items:
+By default, all objects are _transient_ – they only exist in memory. To allow instances to be saved to a persistent data store, you'll need the two following items:
 
 1) Add the `System.ComponentModel.DataAnnotations.KeyAttribute` to the `Id` property:
 
@@ -33,6 +33,7 @@ namespace Acme.OnlineShopping.Stock
 /// </summary>
 public class ProductRepository : IRepository<Product> //👈
 {
+    // Replace this with your persistent store:
     private static readonly InMemoryRepository<Product> _InMemoryRepository = new();
 
     public IQueryable<Product> GetQuery()
