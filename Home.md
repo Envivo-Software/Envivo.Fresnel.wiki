@@ -57,6 +57,7 @@ Fresnel is built using Blazor on .NET 8.
   - [Factories](factories)
   - [Domain Services](domain-services)
   - [Repositories](repositories)
+    - [In-Memory Repositories for Prototyping](in-memory-repositories)
     - [Objects and Persistence](objects-and-persistence)
     - [Paged Filtering](paged-filtering)
 
