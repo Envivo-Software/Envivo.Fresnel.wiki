@@ -12,6 +12,7 @@ Now that you have an empty framework in place, you can start building out your m
   3.3. Create objects, and start editing and exploring the relationships
   ![](images/workbench-explorer.png)
 <image here>
+
 4. Discover gaps in the Domain model, have conversations to find answers
 5. Stop the application
 6. Return to step 1
