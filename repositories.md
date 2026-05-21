@@ -17,15 +17,15 @@ public class ProductRepository : IRepository<Product> //👈
         _InMemoryRepository = new InMemoryRepository<Product>(demoProductsBuilder.Build());
     }
 
-    /// <summary>
+	/// <summary>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public IQueryable<Product> GetQuery()
-    {
-        return _InMemoryRepository.GetQuery();
+	public Task<IEnumerable<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
+	{
+        return _InMemoryRepository.GetResultsAsync(filter, cancellationToken);
     }
-
+	
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -77,7 +77,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
     /// <inheritdoc/>
     /// </summary>
     /// <param name="productRepo"></param>
-    public ProductQuerySpecification(IRepository<Product> productRepo)
+    public ProductQuerySpecification(IRepository<Product> productRepo)👈
     {
         _ProductRepo = productRepo;
     }
@@ -86,7 +86,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public Task<IEnumerable<Product>> GetResultsAsync()
+    public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
         return Task.FromResult(_ProductRepo.GetQuery().AsEnumerable());
     }

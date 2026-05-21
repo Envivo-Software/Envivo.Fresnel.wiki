@@ -1,6 +1,6 @@
-# Relationships and UI behaviour
+# Relationship Types and UI behaviour
 
-This section relates specifically to [Object Properties](object-properties) and [Collection Properties](collection-propertiess).
+This section relates specifically to [Object Properties](object-properties) and [Collection Properties](collection-properties).
 
 The UI changes its behaviour based on the `RelationshipType` and `UiRenderOption` configurations.
 

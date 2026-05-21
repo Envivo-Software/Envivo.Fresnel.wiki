@@ -32,7 +32,7 @@ public enum IndividualOptions
 }
 ```
 
-In the UI, this is rendered as a selection list:
+In the UI, this is rendered as a dropdown selection list:
 
 ![](images/enum-properties-select-list.png)
 
@@ -79,6 +79,6 @@ public enum CombinationOptions
 }
 ```
 
-This enum appear as a multi-select editor in the UI:
+This enum appears as a multi-select editor in the UI:
 
 ![](images/enum-properties-multi-select.png)

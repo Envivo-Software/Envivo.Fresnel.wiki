@@ -37,6 +37,6 @@ Clicking the Method button opens a selection dialog, showing the results of the 
 
 ![](images/queries-method-button.png)
 
-![](images/queries-selection-dialog-mutliple.png)
+![](images/queries-selection-dialog-multiple.png)
 
 In the example above, the target property is a collection, so the dialog allows multiple items to be selected.

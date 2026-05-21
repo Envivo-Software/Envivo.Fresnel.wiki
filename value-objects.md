@@ -5,7 +5,7 @@ The term *Value Object* (VO for short) has a specific meaning in DDD parlance: i
 A value object is defined by implementing the `IValueObject` interface:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Structural;
 using System;
 
 /// <summary>
@@ -38,10 +38,15 @@ When VOs are created in the UI, they are immediately editable:
 Once their ***parent object*** is saved to the persistence store, they become read-only:
 ![](images/value-object-persisted-instance.png)
 
+## 💡 Developer Tips
+
+## Value Objects don't have identity, so why does it have an `Id` property?
+Value Objects indeed do not need identity. However, they _do_ need to be tracked and persisted to a repository. Fresnel needs the `Id` property to track the VO internally (it's a leaky abstraction).
+
 ## What makes a good candidate for a Value Object?
 The decision of "do I need a Value Object" depends on *how* that object is used in the domain.  For example, an "Address" may be a _Value Object_ in one domain, but could be an _Entity_ in a different domain.
 
-If your objects fits one of the following, it's probably a good candidate:
+If your object fits one of the following, it's probably a good candidate:
 - Super primitives (ie classes that reduce the *Primitive Obsession anti-pattern*)
 - Memento Pattern
 - Tokens

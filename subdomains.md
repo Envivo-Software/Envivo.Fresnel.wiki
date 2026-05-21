@@ -2,7 +2,7 @@
 
 Subdomains are represented by **namespaces** within your code. For all concepts relating to a subdomain, add the corresponding classes to the appropriate namespace.
 
-The UI will show namespaces as sections, and their classes as sub-items:
+The UI will show namespaces as sections and their classes as sub-items:
 
 ![](images/subdomain-namespaces.png)
 

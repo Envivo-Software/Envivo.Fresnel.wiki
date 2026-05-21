@@ -26,7 +26,6 @@ builder.AddFresnel(opt =>
 {
     opt
     .WithModelAssemblyFrom<MyAggregateRoot>()
-    .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
     .WithDefaultFileLogging()
     ;
 });
@@ -52,7 +51,6 @@ builder.AddFresnel(opt =>
 {
     opt
     .WithModelAssemblyFrom<MyAggregateRoot>()
-    .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
     .WithDefaultFileLogging()
     ;
 
@@ -83,7 +81,6 @@ builder.AddFresnel(opt =>
 {
     opt
     .WithModelAssemblyFrom<MyAggregateRoot>()
-    .WithFeature(Feature.UI_DoodleMode, FeatureState.On)
     ;
 });
 

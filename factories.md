@@ -4,12 +4,12 @@ When object construction becomes lengthy, a dedicated Factory class can help.
 Implement your factory class by inheriting from `IFactory<T>`:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Services;
 
 public class CustomerFactory : IFactory<Customer> //👈
 {
     /// <summary>
-    /// Creates a Customer complete with it's necessary properties
+    /// Creates a Customer complete with its necessary properties
     /// </summary>
     /// <returns></returns>
     public Customer Create()

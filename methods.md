@@ -1,6 +1,6 @@
 # Methods
 
-Class Methods play a pivotal role: they let you invoke  _domain logic_ explicitly tied to an entity. Methods appear as _action buttons_ in the explorer:
+Class Methods play a pivotal role: they let you invoke _domain logic_ that is explicitly tied to an object. Methods appear as _action buttons_ in the explorer:
 
 ![](images/method-buttons.png)
 
@@ -22,7 +22,7 @@ When the button is clicked, a dialog appears with placeholders for the parameter
 
 ![](images/method-value-parameters.png)
 
-After the parameters are provided, the user can click the **Execute** button to run the method.
+After the parameters are provided, the user can click the **Confirm** button to run the method.
 
 ## Methods with dependencies
 
@@ -86,7 +86,7 @@ public string A_String { get; private set; }
 /// Used to set the string
 /// </summary>
 /// <param name="newValue"></param>
-[Method(RelatedPropertyName = nameof(A_String))] // 👈 This will render the method button under the A_String property
+[Method(RelatedPropertyName = nameof(A_String))] // 👈 This will render the method button near the A_String property
 public void Set_A_String(string newValue)
 {
     A_String = newValue;

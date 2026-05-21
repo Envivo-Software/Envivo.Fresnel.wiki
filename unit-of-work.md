@@ -28,7 +28,7 @@ The steps to enable this are:
     {
         ...
 
-        public Task<IEnumerable<object>> SaveAsync(IUnitOfWork unitOfWork) //👈
+        public Task<IEnumerable<object>> SaveAsync(IUnitOfWork unitOfWork, CancellationToken cancellationToken) //👈
         {
             // Your implementation here
 

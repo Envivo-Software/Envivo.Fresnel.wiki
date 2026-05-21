@@ -4,14 +4,14 @@ It is good practice to keep [Aggregates](aggregate-roots) apart, but there are o
 
 Some common scenarios where you might need an **Aggregate Reference** (ARef for short):
 - Your Aggregate refers to another Aggregate in a different [Bounded Context](bounded-contexts)
-- Your Aggregate refers to a parent Aggregate (i.e. it has an `OwnedBy` relationship).
+- Your Aggregate refers to a parent Aggregate (i.e. it has an `OwnedBy` relationship type).
 
 In these scenarios, use ARefs to indirectly link them.
 
 In the diagram below, the graph on the left shows Aggregate Roots that are explicitly linked. The graph on the right shows how ARefs break the explicit links:
 ![](images/aggregate-refs.png)
 
-ARefs are considered as *part* of the Aggregate. Fresnel provides an `AggregateReference<T>` class to support this concept.
+ARefs are considered *part* of the Aggregate. Fresnel provides an `AggregateReference<T>` class to support this concept.
 
 In the following example, our *Order* class has a reference to the Customer's *Account*:
 

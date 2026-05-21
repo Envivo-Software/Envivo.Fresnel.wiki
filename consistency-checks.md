@@ -5,7 +5,7 @@ Consistency Checks determine if an Entity (or Aggregate Root) is valid _before_ 
 To create one, implement the `IConsistencyCheck<T>` interface:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Rules;
 
 /// <summary>
 /// Checks that Products are consistent, before being saved

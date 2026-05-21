@@ -13,7 +13,7 @@ Build .NET domain models that run as *interactive prototypes*, then use those pr
 
 Fresnel is built using Blazor on .NET 8.
 
-<!-- Begin _Sidebar.md section (paste it's contents here) -->
+<!-- Begin _Sidebar.md section (paste its contents here) -->
 
 - [Getting started](getting-started)
 
@@ -59,10 +59,8 @@ Fresnel is built using Blazor on .NET 8.
   - [Repositories](repositories)
     - [In-Memory Repositories for Prototyping](in-memory-repositories)
     - [Objects and Persistence](objects-and-persistence)
-    - [Paged Filtering](paged-filtering)
 
 - Configuring your Model
-
   - [Model Configuration Attributes](model-configuration-attributes)
   - [Model Configuration Classes](model-configuration-classes)
   - [Configuration Attributes & Options](configuration-options)

@@ -1,6 +1,6 @@
 # Queries & Filters
 
-Queries/filters are used in a number of places within a domain. To create a one, follow the steps in the [Query Specifications](query-specifications) section.
+Queries/filters are used in a number of places within a domain. To create one, follow the steps in the [Query Specifications](query-specifications) section.
 
 In this example, the `SaveableEntityQuerySpecification` filter restricts the possible choices when setting the `Product` property. The `FilterQuerySpecification` attribute is used to assign the filter to the property:
 
@@ -13,7 +13,7 @@ In this example, the `SaveableEntityQuerySpecification` filter restricts the pos
 public SaveableEntity SingleEntityUsingDialog { get; set; }
 ```
 
-In the UI, clicking the “**Link to another Saveable Entity here**” button opens a selection dialog, where the filtered items come from the `SaveableEntityQuerySpecification`:
+In the UI, clicking the “**Attach another Saveable Entity here**” button opens a selection dialog, where the filtered items come from the `SaveableEntityQuerySpecification`:
 
 ![](images/query-property.png)
 

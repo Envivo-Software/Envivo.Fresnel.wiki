@@ -40,10 +40,10 @@ namespace Acme.OnlineShopping.CustomerAccounts
 }
 ```
 
-Alternatively, you can add the **Fresnel DomainTypes** library, and implement the `IEntity` interface:
+Alternatively, you can add the **Fresnel ModelTypes** library, and implement the `IEntity` interface:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Structural;
 using System;
 
 namespace Acme.OnlineShopping.CustomerAccounts
@@ -76,7 +76,8 @@ namespace Acme.OnlineShopping.CustomerAccounts
 }
 ```
 
-Any code comments appear in the UI as tooltips. This is really useful when demonstrating and discussing your model with other people:
+Any code comments appear in the UI as tooltips. 
+It is vital that these comments reflect the _contextual business language_ of the domain and are understandable by both people _and_ AI models. This makes it really useful when demonstrating and discussing your model with other people:
 
 ![](images/object-comment-tooltip.png)
 

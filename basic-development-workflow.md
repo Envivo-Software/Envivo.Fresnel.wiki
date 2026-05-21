@@ -9,7 +9,7 @@ Now that you have an empty framework in place, you can start building out your m
   ![](images/workbench-library.png)
   3.2. Expanding the **class** item reveals the actions that can be performed:
   ![](images/workbench-library-create.png)
-  3.3. Create objects, and start editing and exploring the relationships
+  3.3. Create objects, and start editing and exploring relationships
   ![](images/workbench-explorer.png)
 <image here>
 

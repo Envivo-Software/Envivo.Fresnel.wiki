@@ -44,10 +44,8 @@
   - [Repositories](repositories)
     - [In-Memory Repositories for Prototyping](in-memory-repositories)
     - [Objects and Persistence](objects-and-persistence)
-    - [Paged Filtering](paged-filtering)
 
 - Configuring your Model
-
   - [Model Configuration Attributes](model-configuration-attributes)
   - [Model Configuration Classes](model-configuration-classes)
   - [Configuration Attributes & Options](configuration-options)

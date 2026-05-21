@@ -5,7 +5,7 @@ Use Specifications to encapsulate business rules. This technique is slightly inv
 To create a Specification class, implement the `ISpecification<T>` interface. Here is an example for validating names:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Rules;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;

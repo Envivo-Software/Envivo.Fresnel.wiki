@@ -25,6 +25,8 @@ namespace Acme.OnlineShopping.Stock
 }
 ```
 
+NB: If you implement the `IEntity` interface, you don't need to apply the `[Key]` attribute, as it is already configured.
+
 2) Add a [Repository](repositories) for the entity/aggregate:
   
 ```csharp
@@ -36,11 +38,11 @@ public class ProductRepository : IRepository<Product> //👈
     // Replace this with your persistent store:
     private static readonly InMemoryRepository<Product> _InMemoryRepository = new();
 
-    public IQueryable<Product> GetQuery()
-    {
-        return _InMemoryRepository.GetQuery();
+	public Task<IEnumerable<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
+	{
+        return _InMemoryRepository.GetResultsAsync(filter, cancellationToken);
     }
-
+	
     public Task<Product> LoadAsync(Guid id)
     {
         return _InMemoryRepository.LoadAsync(id);

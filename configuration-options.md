@@ -89,7 +89,7 @@ These options are used to configure UI display and behaviour:
 ```
 | Property | Description | Type | Default |
 |----------|-------------|------|---------|
-| SpecificationType | The [QuerySpecification](query-specifications) used to load the content of the associated Collection property. Aka *on-demand* or *lazy-loading*. | Type |
+| SpecificationType | The [QuerySpecification](query-specifications) used to load the content of the associated Collection property *on-demand*. | Type |
 
 ### `Envivo.Fresnel.ModelAttributes.UIAttribute`
 
@@ -185,7 +185,7 @@ These attributes are provided by the .NET framework. Please refer to the .NET do
 ```csharp
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
 ```
-Required on the `Id` property, to allow it to be persisted via it's `IRepository`.
+Required on the `Id` property, to allow it to be persisted via its `IRepository`.
 
 ### `System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute`
 
@@ -208,7 +208,7 @@ It is also possible to provide values that are calculated at run-time. In this e
 
 First, create a custom _Value Provider_:
 ```csharp
-using Envivo.Fresnel.ModelTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Infrastructure;
 
 public class DateTimeValueProvider : IValueProvider<object, DateTime>
 {

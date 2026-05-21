@@ -50,7 +50,7 @@ public class Customer : IAggregateRoot //👈
 }
 ```
 
-When the **Customer** object is saved from the UI, Fresnel will save all of it's nested objects too:
+When the **Customer** object is saved from the UI, Fresnel will save all of its nested objects too:
 
 ![](images/aggregate-roots-save-all.png)
 

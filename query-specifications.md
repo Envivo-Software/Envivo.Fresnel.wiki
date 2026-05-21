@@ -5,7 +5,7 @@ Query Specifications provide a filtered list of objects based – unsurprisingly
 To create one, implement the `IQuerySpecification<T>` interface. This example uses an in-memory list, but a [repository](repositories) or [data store](using-a-data-store) could be used instead.
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -47,7 +47,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product> //👈
         return results;
     }
 
-    public Task<IEnumerable<Product>> GetResultsAsync()
+    public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
         return Task.FromResult(_Products.AsEnumerable());
     }
@@ -59,7 +59,7 @@ public class ProductQuerySpecification : IQuerySpecification<Product> //👈
 In many cases, the results of the query are dependent on the object currently in context. Add an overloaded `GetResultsAsync` method with a parameter that matches the object, and you can filter the data dynamically:
 
 ```csharp
-using Envivo.Fresnel.DomainTypes.Interfaces;
+using Envivo.Fresnel.ModelTypes.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -69,12 +69,12 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 
     ...
 
-    public Task<IEnumerable<Product>> GetResultsAsync()
+    public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
         return Task.FromResult(_Products.AsEnumerable());
     }
 
-    public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount) //👈
+    public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount, CancellationToken cancellationToken) //👈
     {
         var results =
             _Products

@@ -5,6 +5,8 @@ When you're sketching out a prototype, using real databases for persistence can 
 To keep things moving fast, create a repository facade over an `InMemoryRepository<T>`. This example shows a `ProductRepository` that delegates all operations to an inner `InMemoryRepository<Product>`:
 
 ```csharp
+using Envivo.Fresnel.ModelTypes.Persistence;
+
 /// <summary>
 /// Repository for managing Products in a data store
 /// </summary>
@@ -12,13 +14,13 @@ public class ProductRepository : IRepository<Product>
 {
     private readonly InMemoryRepository<Product> _InMemoryRepository = new();  //👈
 
-    /// <summary>
+	/// <summary>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public IQueryable<Product> GetQuery()
-    {
-        return _InMemoryRepository.GetQuery();
+	public Task<IEnumerable<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
+	{
+        return _InMemoryRepository.GetResultsAsync(filter, cancellationToken);
     }
 
     /// <summary>
@@ -69,6 +71,6 @@ public class ProductRepository : IRepository<Product>
         _InMemoryRepository = new InMemoryRepository<Product>(demoProductsBuilder.Build());  //👈
     }
 
-    ...
+	// other methods here
 }
 ```

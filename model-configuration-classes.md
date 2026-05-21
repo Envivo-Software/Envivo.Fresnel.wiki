@@ -1,6 +1,6 @@
 # Model Configuration Classes
 
-As an alternative to [decorating classes and members with `Atttributes`](model-configuration-attributes), you may configure your model using _Model Configuration Classes_. If you prefer to keep your model classes devoid of clutter (or you are using non-Fresnel model classes), consider this technique.
+As an alternative to [decorating classes and members with `Attributes`](model-configuration-attributes), you may configure your model using _Model Configuration Classes_. If you prefer to keep your model classes devoid of clutter (or you are using non-Fresnel model classes), consider this technique.
 
 Create a single class that inherits from  `Envivo.Fresnel.ModelAttributes.Config.ModelConfigBase`. Then use the `ConfigureClass<T>` method to apply your custom configurations:
 
@@ -33,7 +33,7 @@ ConfigureClass<ObjectWithCustomNames>(new DisplayNameAttribute("Custom Names"))
     .Property(o => o.A_Boolean, new DisplayNameAttribute("Yes or No"),
                                 new DefaultValueAttribute(true),
                                 new RequiredAttribute())
-	...          
+	// remaining configurations here          
 	;
 ```
 
