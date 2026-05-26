@@ -13,12 +13,12 @@ public class ProductRepository : IRepository<Product>, IPagedFiltering<Product> 
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public Task<(IEnumerable<Product>, int)> GetResultsPageAsync(IQueryFilter queryFilter) //👈
+    public Task<(QueryResult<Product>)> GetResultsPageAsync(IQueryFilter queryFilter) //👈
     {
         // Use the provided the queryFilter properties to 
         // fetch the appropriate matches against your database:
-        var result = <your custom logic here>;
-        return Task.FromResult(result); 
+        var matches = await <your custom logic here>;
+        return new QueryResult(items: matches, totalItems: matches.Count);
     }
 
     ...

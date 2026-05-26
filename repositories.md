@@ -21,7 +21,7 @@ public class ProductRepository : IRepository<Product> //👈
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-	public Task<IEnumerable<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
+	public Task<QueryResult<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
 	{
         return _InMemoryRepository.GetResultsAsync(filter, cancellationToken);
     }
@@ -86,9 +86,12 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
     /// <inheritdoc/>
     /// </summary>
     /// <returns></returns>
-    public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
+    public async Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
-        return Task.FromResult(_ProductRepo.GetQuery().AsEnumerable());
+		var queryFilter = new QueryFilter<Product>(where: p => p.IsStillAvailable);
+		var queryResult = await _ProductRepo.GetResultsAsync(queryFilter, cancellationToken);
+		
+        return queryResult.Items;
     }
 }
 ```

@@ -38,7 +38,7 @@ public class ProductRepository : IRepository<Product> //👈
     // Replace this with your persistent store:
     private static readonly InMemoryRepository<Product> _InMemoryRepository = new();
 
-	public Task<IEnumerable<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
+	public Task<QueryResult<Product>> GetResultsAsync(QueryFilter<Product> filter, CancellationToken cancellationToken)
 	{
         return _InMemoryRepository.GetResultsAsync(filter, cancellationToken);
     }

@@ -49,7 +49,8 @@ public class ProductQuerySpecification : IQuerySpecification<Product> //👈
 
     public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
-        return Task.FromResult(_Products.AsEnumerable());
+        var matches = _Products.AsEnumerable();
+        return Task.FromResult(matches);
     }
 }
 ```
@@ -71,17 +72,21 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 
     public Task<IEnumerable<Product>> GetResultsAsync(CancellationToken cancellationToken)
     {
-        return Task.FromResult(_Products.AsEnumerable());
+        // In this example, we're using an in-memory list so async calls are not needed:
+        var matches = _Products.AsEnumerable();
+
+        return Task.FromResult(matches);
     }
 
     public Task<IEnumerable<Product>> GetResultsAsync(Account customerAccount, CancellationToken cancellationToken) //👈
     {
-        var results =
+        // In this example, we're using an in-memory list so async calls are not needed:
+        var matches =
             _Products
             .Where(p => <some predicate using customerAccount>) //👈
             .ToList();
 
-        return Task.FromResult(results.AsEnumerable());
+        return Task.FromResult(matches);
     }
 }
 ```
