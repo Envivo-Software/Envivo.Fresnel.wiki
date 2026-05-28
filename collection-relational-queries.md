@@ -18,6 +18,12 @@ To improve performance, the UI can load the collection property *on-demand* usin
 
         ...
 
+        public Task<IEnumerable<Payment>> GetResultsAsync(CancellationToken cancellationToken)
+        {
+            IEnumerable<Payment> matches = [];
+            return Task.FromResult(matches);
+        }
+
         public Task<IEnumerable<Payment>> GetResultsAsync(Account account, CancellationToken cancellationToken)👈
         {
             var matches = _Repo.Payments.Where(p => p.AccountRef.AggregateId == account.Id); 👈
