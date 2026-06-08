@@ -34,7 +34,7 @@ public class Order : IAggregateRoot
 	/// <inheritdoc/>
 	/// </summary>
 	[Key]
-	public Guid Id { get; set; }
+	public Guid Id { get; init; }
 
 	/// <summary>
 	/// The Account this order belongs to

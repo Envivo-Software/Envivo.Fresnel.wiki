@@ -9,7 +9,7 @@ public class ShoppingCart : IAggregateRoot
     /// <inheritdoc/>
     /// </summary>
     [Key]
-    public Guid Id { get; set; }
+    public Guid Id { get; init; }
 
     /// <summary>
     /// The items contained within this cart

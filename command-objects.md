@@ -9,7 +9,7 @@ This is where a **Command Object** would be used.  Instead of using a *Method* t
 ```csharp
 public class CommandSampleWithObjects : ICommandObject  //👈
 {
-    public Guid Id { get; set; }
+    public Guid Id { get; init; }
 
 	/// <remarks>
 	/// You cannot add, remove, or clear this set
@@ -42,7 +42,7 @@ public class CommandSampleWithObjects : ICommandObject  //👈
     [Visible(false)]
     public bool IsReadyToExecute => (SelectionA != null && SelectionB != null);
 
-    public void Execute()
+    public void Execute() //👈
     {
         // TODO: Perform some logic using the 'parameters' (i.e. the properties on this object)
     }

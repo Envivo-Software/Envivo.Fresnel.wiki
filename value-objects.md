@@ -14,7 +14,7 @@ using System;
 public class Payment : IValueObject //👈
 {
     [Key]
-    public Guid Id { get; set; }
+    public Guid Id { get; init; }
 
     [DataType(DataType.Date)]
     public DateTime PaymentDate { get; set; } = DateTime.Now;

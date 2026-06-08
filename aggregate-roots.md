@@ -14,7 +14,7 @@ public class Customer : IAggregateRoot //👈
     /// <inheritdoc/>
     /// </summary>
     [Key]
-    public Guid Id { get; set; }
+    public Guid Id { get; init; }
 
     /// <summary>
     /// The customer's name information

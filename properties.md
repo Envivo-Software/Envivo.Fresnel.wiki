@@ -5,7 +5,7 @@ Properties are rendered using a widget appropriate to the property's type. So a 
 ```csharp
     public class MultiType
     {
-        public Guid Id { get; set; }
+        public Guid Id { get; init; }
 
         public bool A_Boolean { get; set; }
 

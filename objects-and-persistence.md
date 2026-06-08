@@ -19,7 +19,7 @@ namespace Acme.OnlineShopping.Stock
         /// <inheritdoc/>
         /// </summary>
         [Key] //👈
-        public Guid Id { get; set; }
+        public Guid Id { get; init; }
 
     ...
 }

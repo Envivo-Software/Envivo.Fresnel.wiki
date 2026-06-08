@@ -20,7 +20,7 @@ namespace Acme.OnlineShopping.CustomerAccounts
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public Guid Id { get; set; } //👈
+        public Guid Id { get; init; } //👈
 
         /// <summary>
         /// The time the payment was made
@@ -56,7 +56,7 @@ namespace Acme.OnlineShopping.CustomerAccounts
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public Guid Id { get; set; }
+        public Guid Id { get; init; }
 
         /// <summary>
         /// The time the payment was made
