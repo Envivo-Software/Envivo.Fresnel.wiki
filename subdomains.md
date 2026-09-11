@@ -18,7 +18,7 @@ namespace Acme.OnlineShopping.Contacts
     /// <summary>
     /// Types of contact information for People 
     /// </summary>
-    [VisualIdentifier(HtmlColour = "#335566", IconHtml = "")]
+    [VisualIdentifier(iconHtml: "", htmlColour: "#335566")]
     internal class NamespaceDoc {}
 }
 ```

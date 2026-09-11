@@ -26,7 +26,7 @@ After the parameters are provided, the user can click the **Confirm** button to 
 
 ## Methods with dependencies
 
-In some cases, a method may require an [external dependency](dependencies-and-services) (for example, a complex computation that has various rules). If a method has a parameter of the same type as the dependency, that dependency will be injected in.
+In some cases, a method may require a [dependency](dependencies-and-services) (for example, a complex computation that has various rules). If a method has a parameter of the same type as the dependency, that dependency will be injected in.
 
 In the following example, our **ShoppingCart** class has a method that accepts an **OrderBuilder** parameter:
 
@@ -86,7 +86,7 @@ public string A_String { get; private set; }
 /// Used to set the string
 /// </summary>
 /// <param name="newValue"></param>
-[Method(RelatedPropertyName = nameof(A_String))] // 👈 This will render the method button near the A_String property
+[Method(relatedPropertyName: nameof(A_String))] // 👈 This will render the method button near the A_String property
 public void Set_A_String(string newValue)
 {
     A_String = newValue;
@@ -95,3 +95,10 @@ public void Set_A_String(string newValue)
 ```
 
 ![](images/methods-related-to-property.png)
+
+
+## 💡 Developer Tips
+
+Use judgement when injecting dependencies into domain objects. The rule of thumb is:
+- If the dependency DOES NOT need external resources (e.g. network or database calls), it may be injected into a domain method.
+- If the dependency NEEDS external resources, use a Domain Service with _async_ methods to orchestrate the logic.

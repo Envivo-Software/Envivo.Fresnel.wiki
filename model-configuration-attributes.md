@@ -7,7 +7,7 @@ Here are a few examples of attributes being used:
 ## On classes:
 ```csharp
 
-[AllowedOperations(canCreate = true)] //👈
+[AllowedOperations(canCreate: true)] //👈
 public class MyEntity
 {
 }
@@ -16,7 +16,7 @@ public class MyEntity
 
 ## On Properties:
 ```csharp
-[UI(preferredControl = UiControlType.TextArea)] //👈
+[UI(preferredControl: UiControlType.TextArea)] //👈
 public string Comments { get; set; }
 ```
 

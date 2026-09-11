@@ -136,6 +136,7 @@ Note: These only work if:
 |----------|-------------|------|---------|
 IsVisible | Determines if the class or member is visible in the UI | bool | true |
 IsVisibleInLibrary | Determines if the class is shown in the Library panel | bool | true |
+IsVisibleInSearchResults | Determines if the item is shown in the Search Results panel | bool | true |
 
 
 ### `Envivo.Fresnel.ModelAttributes.VisualIdentifierAttribute`
