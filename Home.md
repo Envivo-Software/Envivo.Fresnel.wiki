@@ -70,5 +70,8 @@ Fresnel is built using Blazor on .NET 8.
 
 - Other features
   - [User feedback forms](user-feedback-forms)
+  - [Charts and Graphs](charts-and-graphs)
+  - [Image Properties](image-properties)
+  - [Business Processes Flows](business-process-flows)
 
 <!-- End _Sidebar.md section -->
