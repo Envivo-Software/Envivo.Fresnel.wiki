@@ -65,23 +65,25 @@ You can use one of these strategies to achieve this:
 
 ### 1\. Custom collections
 
-Create a **custom collectio**n that embeds the domain logic within the appropriate methods:
+Create a **custom collection** that embeds the domain logic within the appropriate methods:
 
 ```csharp
 public class ShoppingCartItems: IList<ShoppingCartItem>
 {
+	private List<ShoppingCartItem> _Items = [];
+
     [Relationship(RelationshipType.OwnedBy)]
     public ShoppingCart ShoppingCart { get; internal set; }
 
     public void Add(ShoppingCartItem itemToAdd)
     {
-        this.Add(itemToAdd);
+        _Items.Add(itemToAdd);
         itemToAdd.ShoppingCart = this.ShoppingCart;   // 👈 Custom logic to run on Add
     }
 
     public void Remove(ShoppingCartItem itemToAdd)
     {
-        this.Remove(itemToAdd);
+        _Items.Remove(itemToAdd);
         itemToAdd.ShoppingCart = null;                // 👈 Custom logic to run on Remove
     }
 

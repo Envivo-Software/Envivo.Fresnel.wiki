@@ -46,7 +46,7 @@ These options are used to configure UI display and behaviour:
 ### `Envivo.Fresnel.ModelAttributes.MethodAttribute`
 
 ```csharp
-[AttributeUsage(AttributeTargets.Class)]
+[AttributeUsage(AttributeTargets.Method)]
 ```
 
 | Property | Description | Type | Default |
@@ -126,7 +126,7 @@ Note: These only work if:
 | Range | Search | Select | Switch  Telephone | Text | TextArea | Time |
 | TimeDuration | Upload | Url | Week |
 
-### `Envivo.Fresnel.ModelAttributes.VisibilityAttribute`
+### `Envivo.Fresnel.ModelAttributes.VisibleAttribute`
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Method | AttributeTargets.Parameter)]
@@ -176,24 +176,6 @@ Required on the `Version` property, to so that the underlying data provider can 
 AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Method | AttributeTargets.Parameter,
 AllowMultiple = false)]
 ```
-
-## System.ComponentModel Attributes
-
-These attributes are provided by the .NET framework. Please refer to the .NET documentation for more details.
-
-### `System.ComponentModel.DataAnnotations.KeyAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
-```
-Required on the `Id` property, to allow it to be persisted via its `IRepository`.
-
-### `System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute`
-
-```csharp
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
-```
-Required on the `Version` property, to so that the underlying data provider can perform optimistic concurrency checks.
 
 ### `System.ComponentModel.DataAnnotations.DefaultValueAttribute`
 

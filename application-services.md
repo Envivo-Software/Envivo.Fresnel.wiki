@@ -11,10 +11,12 @@ public class OrderDiscountDomainService : IApplicationService //👈
 
 public class ApplyOrderDiscountApplicationService 
 {
+    private readonly ICustomerRepository _orderRepo;
     private readonly ICustomerRepository _customerRepo;
     private readonly OrderDiscountDomainService _discountDomainService;
 
     public ApplyOrderDiscountApplicationService(
+		IOrderRepository orderRepo,
         ICustomerRepository customerRepo,
         OrderDiscountDomainService discountDomainService) 
     {

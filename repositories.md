@@ -96,6 +96,13 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 }
 ```
 
+## Requirements for persistable objects
+- Must have a constructor with zero arguments
+- All properties must have setters
+- If a property MUST be read-only you should:
+  - Mark that property as [IgnoreDataMember]
+  - Use another hidden internal property/field to provide that value
+
 ## Paging with `QueryFilter`
 
 `GetResultsAsync` always returns **one page** of results. A `QueryFilter` created without paging arguments returns only the first page, which holds **20 items**. Code that needs every matching item must ask for each page in turn.

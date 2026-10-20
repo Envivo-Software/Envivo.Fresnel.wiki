@@ -38,7 +38,7 @@ To improve performance, the UI can load the collection property *on-demand* usin
     {
         ...
 
-        [Relationship(RelationshipType.Owns]]
+        [Relationship(RelationshipType.Owns)]
         [Ui(UiRenderOption.SeparateTabExpanded)]
         [RelationalQuerySpecification(typeof(AccountPaymentsQuerySpecification)]👈
         public ICollection<Payment> Payments { get; set; } = [];
