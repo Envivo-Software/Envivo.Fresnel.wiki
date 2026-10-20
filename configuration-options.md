@@ -237,9 +237,18 @@ AllowMultiple = false)]
 |----------|-------------|------|---------|
 | AutoGenerateField | Determines if the property/parameter is visible in the UI | bool | true |
 | DisplayName | Overrides the name shown in the UI | string | |
-| GroupName | Members that share the same `GroupName` value will appear together | string | |
+| GroupName | Members that share the same `GroupName` value are rendered together horizontally (properties are rendered vertically by default) | string | |
 | Order | Used to enforce the sequence of members in the UI | integer | |
 | Prompt | The text to show when the UI field is empty | string | |
+
+#### A note about Groups and layout
+
+- Members without a `GroupName` are rendered first, stacked vertically, in declaration order.
+- Each group is rendered _after_ all the ungrouped members, as one horizontal row, and groups appear in declaration order.
+
+Because of this, think carefully about the order of properties in the UI.
+In many cases, a [Value Object](value-objects) may be a better option instead of using a Group.
+Value Objects provide domain clarity, and groups are used for horizontal layout.
 
 ### `System.ComponentModel.DataAnnotations.DisplayFormatAttribute`
 

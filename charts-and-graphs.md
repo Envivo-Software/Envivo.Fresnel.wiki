@@ -46,8 +46,21 @@ The `ChartType` value determines which `DataPoint` members are used:
 | `Column` | `XValue`, `YValue` | Supports multiple series. |
 | `Bar` | `XValue`, `YValue` | Supports multiple series. |
 | `Bubble` | `XValue`, `YValue`, `Size`, `PointName`, `HexColour` | `Size` sets the bubble size. Keep point counts low for readability. |
-| `Gauge` | `Size` | One point per series. Each series renders as one gauge value. |
+| `Gauge` | `Size` | `Size` is a fraction (0–1), not a percentage. One point per series. Multiple series are drawn as multiple gauges, side by side. |
 | `Treemap` | `PointName`, `Size` | Typically a single series. `Size` sets each tile's area. |
+
+For `Line`, `Column` and `Bar`, `XValue` is the point's position along the category axis, and `YValue` is its value. Points from different series that share an `XValue` occupy the same slot. So to show one bar per series (for example, one named bar per category), give each series its own `XValue` (1, 2, 3, ...):
+
+```csharp
+Series = categories
+    .Select((category, index) => new ChartData.DataSeries
+    {
+        Id = Guid.NewGuid(),
+        SeriesName = category.Name,
+        Points = [new ChartData.DataPoint { Id = Guid.NewGuid(), XValue = index + 1, YValue = category.Value }], //👈 own slot
+    })
+    .ToArray()
+```
 
 ## Displaying charts in the UI
 
@@ -95,6 +108,26 @@ public ICollection<EmbeddedChart> Charts { get; internal set; }
 ```
 
 ![](images/charts-collection.png)
+
+### Charts on persisted objects
+
+`ChartData` can't be stored: an Aggregate that holds a populated `ChartData` in a settable property fails to load from its repository. On a persisted object, store the figures the chart shows instead, and draw the chart from them when it is shown. Mark the `IChartData` read-only property with `[IgnoreDataMember]` (from `System.Runtime.Serialization`) so it is left out of the stored copy, and cached in a private field that is cleared whenever the figures change:
+
+```csharp
+private IChartData? _SalesChart;
+
+[IgnoreDataMember] //👈 not stored; drawn from MonthlySales
+[UI(renderOption: UiRenderOption.InlineExpanded)]
+public IChartData SalesChart => _SalesChart ??= DrawSalesChart();
+
+public ICollection<MonthlySales> MonthlySales { get; init; } = new List<MonthlySales>();
+
+internal void UpdateFigures(...)
+{
+    // ... change MonthlySales ...
+    _SalesChart = null; //👈 redrawn when next shown
+}
+```
 
 ### Updating charts
 

@@ -96,6 +96,39 @@ public class ProductQuerySpecification : IQuerySpecification<Product>
 }
 ```
 
+## Paging with `QueryFilter`
+
+`GetResultsAsync` always returns **one page** of results. A `QueryFilter` created without paging arguments returns only the first page, which holds **20 items**. Code that needs every matching item must ask for each page in turn.
+
+The constructor takes these optional arguments, all of which can be passed by name:
+
+| Argument | Meaning |
+|---|---|
+| `pageNo` | The page number, starting at 1. |
+| `pageSize` | The number of items per page. |
+| `where` | An optional predicate that filters the items. |
+| `orderBys` | An optional array of `(key, ascending)` tuples used for sorting. |
+| `materialiserFunc` | An optional delegate that fully materialises the query results. |
+
+The returned `QueryResult<T>` reports `Items`, `PageNumber`, `PageSize`, `TotalItems` (every matching item, across all pages) and `TotalPages`.
+
+To read every matching item, loop until the last page:
+
+```csharp
+var all = new List<Product>();
+for (var pageNo = 1; ; pageNo++)
+{
+    var filter = new QueryFilter<Product>(pageNo: pageNo, pageSize: 1000, where: p => p.IsProductInStock);
+    var result = await _ProductRepo.GetResultsAsync(filter, cancellationToken); //👈
+    all.AddRange(result.Items);
+
+    if (pageNo >= result.TotalPages)
+    {
+        break;
+    }
+}
+```
+
 ## 💡 Developer Tips
 
 If your domain model requires lots of custom database queries, use separate [Query Specifications](query-specifications) instead of adding methods to your Repositories. 
