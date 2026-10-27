@@ -35,7 +35,7 @@ Only **existing** objects can be assigned to the property (as those objects are 
 
 ![](images/object-properties-has.png)
 
-The UI only allows a selection from an existing set of objects, so you need to declare the query that will provide that set. See the [Queries and Filters](queries-and-filters) section for more information.
+The UI only allows a selection from an existing set of objects, so you need to declare the query that will provide that set. See the [Queries and Filters](queries-and-filters) and [Query Specifications](queries-specifications) sections for more information.
 
 ### "Owned By" relationship type
 
